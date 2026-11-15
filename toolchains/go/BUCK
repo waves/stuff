@@ -9,17 +9,17 @@ load("@prelude//toolchains/go:go_toolchain.bzl", "go_distr", "go_toolchain")
 # not properly set GOROOT
 
 http_archive(
-    name = "archive_go1.26.5.darwin-arm64",
-    sha256 = "efb87ff28af9a188d0536ef5d42e63dd52ba8263cd7344a993cc48dd11dedb6a",
+    name = "archive_go1.27.4.darwin-arm64",
+    sha256 = "91a44a2b8a716600ad94a4f143e156116620db8828086a6e3602291be9bd0bb4",
     strip_prefix = "go",
-    urls = ["https://go.dev/dl/go1.26.5.darwin-arm64.tar.gz"],
+    urls = ["https://go.dev/dl/go1.27.4.darwin-arm64.tar.gz"],
 )
 
 http_archive(
-    name = "archive_go1.26.5.linux-amd64",
-    sha256 = "5c2c3b16caefa1d968a94c1daca04a7ca301a496d9b086e17ad77bb81393f053",
+    name = "archive_go1.27.4.linux-amd64",
+    sha256 = "7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840",
     strip_prefix = "go",
-    urls = ["https://go.dev/dl/go1.26.5.linux-amd64.tar.gz"],
+    urls = ["https://go.dev/dl/go1.27.4.linux-amd64.tar.gz"],
 )
 
 go_bootstrap_distr(
@@ -29,8 +29,8 @@ go_bootstrap_distr(
         "config//os:macos": ("darwin", "arm64"),
     }),
     go_root = select({
-        "config//os:linux": ":archive_go1.26.5.linux-amd64",
-        "config//os:macos": ":archive_go1.26.5.darwin-arm64",
+        "config//os:linux": ":archive_go1.27.4.linux-amd64",
+        "config//os:macos": ":archive_go1.27.4.darwin-arm64",
     }),
 )
 
@@ -55,10 +55,10 @@ go_distr(
         "config//os:macos": ("darwin", "arm64"),
     }),
     go_root = select({
-        "config//os:linux": ":archive_go1.26.5.linux-amd64",
-        "config//os:macos": ":archive_go1.26.5.darwin-arm64",
+        "config//os:linux": ":archive_go1.27.4.linux-amd64",
+        "config//os:macos": ":archive_go1.27.4.darwin-arm64",
     }),
-    version = "1.26.5",
+    version = "1.27.4",
 )
 
 go_toolchain(
