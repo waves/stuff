@@ -1,6 +1,5 @@
-load("@toolchains//css:rules.bzl", "css_bundle")
+load("@toolchains//css:rules.bzl", "css_bundle", "css_stylesheet")
 load("@toolchains//typescript:rules.bzl", "oxlint_lint", "typescript_bundle", "typescript_library")
-load(":defs.bzl", "css_stylesheet")
 
 TARGETS = ["chrome142", "firefox140", "safari18", "ios18"]
 CSS_TARGETS = ["chrome >= 142", "firefox >= 140", "safari >= 18", "ios_saf >= 18"]
@@ -13,8 +12,7 @@ export_file(
 
 css_stylesheet(
     name = "xterm-css",
-    package = "//third-party/js/npm/@xterm/xterm:xterm",
-    path = "css/xterm.css",
+    src = "$(location //third-party/js/npm/@xterm/xterm:xterm)/css/xterm.css",
 )
 
 typescript_library(

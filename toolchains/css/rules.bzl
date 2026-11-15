@@ -1,3 +1,11 @@
+load("//deno:node.bzl", "NodePackageTSet")
+load(
+    "//typescript:rules.bzl",
+    "TypeScriptLibTSet",
+    "TypeScriptLibraryInfo",
+    "TypeScriptModule",
+    "TypeScriptModuleTSet",
+)
 load(":defs.bzl", "CssToolchainInfo")
 
 def _css_bundle_impl(ctx: AnalysisContext) -> list[Provider]:
@@ -59,6 +67,83 @@ css_bundle = rule(
             attrs.string(),
             default = [],
             doc = "Browser targets as browserslist queries.",
+        ),
+        "_css_toolchain": attrs.default_only(
+            attrs.toolchain_dep(
+                default = "toolchains//:css",
+                providers = [CssToolchainInfo],
+            ),
+        ),
+    },
+)
+
+def _css_stylesheet_impl(ctx: AnalysisContext) -> list[Provider]:
+    css_toolchain = ctx.attrs._css_toolchain[CssToolchainInfo]
+
+    output = ctx.actions.declare_output(ctx.label.name, dir = True)
+
+    cmd = cmd_args(
+        [
+            "sh",
+            "-c",
+            r"""
+lightningcss=$1
+entry=$2
+output=$3
+
+mkdir -p "$output"
+
+"$lightningcss" --bundle --minify "$entry" \
+    --output-file="$BUCK_SCRATCH_PATH/main.css"
+
+cat > "$output/index.js" << EOF
+const rules = "$(sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' "$BUCK_SCRATCH_PATH/main.css")";
+const stylesheet = new CSSStyleSheet();
+stylesheet.replaceSync(rules);
+export default stylesheet;
+EOF
+
+cat > "$output/index.d.ts" << EOF
+declare const stylesheet: CSSStyleSheet;
+export default stylesheet;
+EOF
+""",
+            "--",
+            css_toolchain.lightningcss,
+            ctx.attrs.src,
+            output.as_output(),
+        ]
+    )
+
+    ctx.actions.run(cmd, category = "bundle", identifier = ctx.label.name)
+
+    return [
+        DefaultInfo(default_output = output),
+        TypeScriptLibraryInfo(
+            lib = ctx.actions.tset(TypeScriptLibTSet, value = ["dom"]),
+            packages = ctx.actions.tset(NodePackageTSet),
+            transpiled = ctx.actions.tset(
+                TypeScriptModuleTSet,
+                value = TypeScriptModule(
+                    main = "index",
+                    specifier = "{}//{}:{}".format(
+                        ctx.label.cell,
+                        ctx.label.package,
+                        ctx.label.name,
+                    ),
+                    transpiled = output,
+                ),
+            ),
+        ),
+    ]
+
+css_stylesheet = rule(
+    impl = _css_stylesheet_impl,
+    attrs = {
+        "src": attrs.one_of(
+            attrs.source(),
+            attrs.arg(),
+            doc = "The stylesheet.",
         ),
         "_css_toolchain": attrs.default_only(
             attrs.toolchain_dep(
