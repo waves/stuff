@@ -1,0 +1,82 @@
+app = 'pdsfly'
+primary_region = 'iad'
+
+machine_config = '''{
+  "containers": [{
+    "name": "app",
+    "secrets": [
+      { "env_var": "PDS_JWT_SECRET" },
+      { "env_var": "PDS_ADMIN_PASSWORD" },
+      { "env_var": "PDS_PLC_ROTATION_KEY_K256_PRIVATE_KEY_HEX" },
+      { "env_var": "AWS_ACCESS_KEY_ID" },
+      { "env_var": "AWS_SECRET_ACCESS_KEY" }
+    ],
+    "mounts": [{ "name": "pds", "path": "/pds" }]
+  }],
+  "volumes": [{
+    "name": "pds",
+    "temp_dir": { "storage_type": "disk" }
+  }],
+  "rootfs": { "persist": "always" }
+}'''
+kill_timeout = 60
+
+[env]
+  AWS_ENDPOINT_URL_S3 = 'https://s3.example.com'
+  AWS_REGION = 'us-east-1'
+
+  PDS_HOSTNAME = 'pdsfly.fly.dev'
+  PDS_DATA_DIRECTORY = '/pds'
+  PDS_BLOBSTORE_S3_BUCKET = 'pdsfly-blobs'
+  PDS_BLOB_UPLOAD_LIMIT = '314572800'
+  PDS_BSKY_APP_VIEW_URL = 'https://api.bsky.app'
+  PDS_BSKY_APP_VIEW_DID = 'did:web:api.bsky.app'
+  PDS_REPORT_SERVICE_URL = 'https://mod.bsky.app'
+  PDS_REPORT_SERVICE_DID = 'did:plc:ar7c4by46qjdydhdevvrndac'
+  PDS_CRAWLERS = 'https://bsky.network'
+  PDS_RATE_LIMITS_ENABLED = 'true'
+  PDS_KEK_NAME = 'pds_kek'
+  PDS_SQLITE_DISABLE_WAL_AUTO_CHECKPOINT = 'true'
+
+  LOG_ENABLED = 'true'
+
+  OTEL_METRICS_EXPORTER = 'prometheus'
+  OTEL_EXPORTER_PROMETHEUS_HOST = '::'
+  # unused, but @atproto-labs/opentelemetry-node only serves metrics when an
+  # OTLP endpoint is set
+  OTEL_EXPORTER_OTLP_METRICS_ENDPOINT = 'http://localhost:4318/v1/metrics'
+  OTEL_SEMCONV_STABILITY_OPT_IN = 'http'
+
+[metrics]
+  port = 9464
+  path = '/metrics'
+
+[checks]
+  [checks.health]
+    grace_period = '2m'
+    interval = '15s'
+    method = 'get'
+    path = '/xrpc/_health'
+    port = 3000
+    timeout = '5s'
+    type = 'http'
+
+[[services]]
+  protocol = 'tcp'
+  internal_port = 3000
+  auto_stop_machines = 'off'
+  auto_start_machines = false
+
+  [[services.ports]]
+    port = 80
+    handlers = ['http']
+    force_https = true
+
+  [[services.ports]]
+    port = 443
+    handlers = ['tls', 'http']
+
+[[vm]]
+  cpu_kind = 'shared'
+  cpus = 1
+  memory_mb = 1024

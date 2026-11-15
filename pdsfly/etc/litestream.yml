@@ -1,0 +1,27 @@
+bucket: ${PDS_BLOBSTORE_S3_BUCKET}
+endpoint: ${AWS_ENDPOINT_URL_S3}
+region: ${AWS_REGION}
+
+dbs:
+  - path: /pds/account.sqlite
+    replica:
+      type: s3
+      path: litestream/account.sqlite
+
+  - path: /pds/sequencer.sqlite
+    replica:
+      type: s3
+      path: litestream/sequencer.sqlite
+
+  - path: /pds/keys.sqlite
+    replica:
+      type: s3
+      path: litestream/keys.sqlite
+
+  - dir: /pds/actors
+    pattern: store.sqlite
+    recursive: true
+    watch: true
+    replica:
+      type: s3
+      path: litestream/actors
