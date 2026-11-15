@@ -11,9 +11,6 @@ key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKd8Zw2VvCVTuPUn1HczgWguHlwkOObu/MXPg
 [signing.backends.ssh]
 program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
 
-[git]
-sign-on-push = true
-
 [fsmonitor]
 backend = "watchman"
 
@@ -28,6 +25,7 @@ pager = "less -FRX"
 [revsets]
 bookmark-advance-to = "closest_pushable(@)"
 bookmark-advance-from = "closest_bookmark(to)"
+git-sign-on-push = "~signed() & mine()"
 
 [revset-aliases]
 "user(x)" = "author(x) | committer(x)"
