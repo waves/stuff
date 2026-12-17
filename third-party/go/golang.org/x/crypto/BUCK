@@ -1,0 +1,111 @@
+http_archive(
+    name = "golang.org/x/crypto__srcs",
+    sha256 = "7ce6b2be21be1ce9e04dc784830e08931f09b5903596b8017839322c9e828667",
+    strip_prefix = "golang.org/x/crypto@v0.37.0",
+    sub_targets = {
+        "blake2s": [
+            "blake2s/blake2s.go",
+            "blake2s/blake2s_amd64.go",
+            "blake2s/blake2s_amd64.s",
+            "blake2s/blake2s_generic.go",
+            "blake2s/blake2s_ref.go",
+            "blake2s/blake2x.go",
+        ],
+        "chacha20": [
+            "chacha20/chacha_arm64.go",
+            "chacha20/chacha_arm64.s",
+            "chacha20/chacha_generic.go",
+            "chacha20/chacha_noasm.go",
+            "chacha20/xor.go",
+        ],
+        "chacha20poly1305": [
+            "chacha20poly1305/chacha20poly1305.go",
+            "chacha20poly1305/chacha20poly1305_amd64.go",
+            "chacha20poly1305/chacha20poly1305_amd64.s",
+            "chacha20poly1305/chacha20poly1305_generic.go",
+            "chacha20poly1305/chacha20poly1305_noasm.go",
+            "chacha20poly1305/xchacha20poly1305.go",
+        ],
+        "curve25519": [
+            "curve25519/curve25519.go",
+        ],
+        "internal/alias": [
+            "internal/alias/alias.go",
+        ],
+        "internal/poly1305": [
+            "internal/poly1305/mac_noasm.go",
+            "internal/poly1305/poly1305.go",
+            "internal/poly1305/sum_amd64.s",
+            "internal/poly1305/sum_asm.go",
+            "internal/poly1305/sum_generic.go",
+        ],
+        "poly1305": [
+            "poly1305/poly1305_compat.go",
+        ],
+    },
+    urls = ["https://proxy.golang.org/golang.org/x/crypto/@v/v0.37.0.zip"],
+)
+
+go_library(
+    name = "blake2s",
+    srcs = [":golang.org/x/crypto__srcs[blake2s]"],
+    deps = [
+        "//third-party/go/golang.org/x/sys:cpu",
+    ],
+    package_name = "golang.org/x/crypto/blake2s",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "chacha20",
+    srcs = [":golang.org/x/crypto__srcs[chacha20]"],
+    deps = [
+        ":internal/alias",
+    ],
+    package_name = "golang.org/x/crypto/chacha20",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "chacha20poly1305",
+    srcs = [":golang.org/x/crypto__srcs[chacha20poly1305]"],
+    deps = [
+        "//third-party/go/golang.org/x/sys:cpu",
+        ":chacha20",
+        ":internal/alias",
+        ":internal/poly1305",
+    ],
+    package_name = "golang.org/x/crypto/chacha20poly1305",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "curve25519",
+    srcs = [":golang.org/x/crypto__srcs[curve25519]"],
+    package_name = "golang.org/x/crypto/curve25519",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "internal/alias",
+    srcs = [":golang.org/x/crypto__srcs[internal/alias]"],
+    package_name = "golang.org/x/crypto/internal/alias",
+    visibility = ["//third-party/go/golang.org/x/crypto/..."],
+)
+
+go_library(
+    name = "internal/poly1305",
+    srcs = [":golang.org/x/crypto__srcs[internal/poly1305]"],
+    package_name = "golang.org/x/crypto/internal/poly1305",
+    visibility = ["//third-party/go/golang.org/x/crypto/..."],
+)
+
+go_library(
+    name = "poly1305",
+    srcs = [":golang.org/x/crypto__srcs[poly1305]"],
+    deps = [
+        ":internal/poly1305",
+    ],
+    package_name = "golang.org/x/crypto/poly1305",
+    visibility = ["PUBLIC"],
+)

@@ -3,6 +3,24 @@ http_archive(
     sha256 = "c48084c62177045c1091e3cab99aa03ebb003027435ca8bd36bb851340480a40",
     strip_prefix = "golang.org/x/sys@v0.41.0",
     sub_targets = {
+        "cpu": [
+            "cpu/byteorder.go",
+            "cpu/cpu.go",
+            "cpu/cpu_arm64.go",
+            "cpu/cpu_arm64.s",
+            "cpu/cpu_gc_arm64.go",
+            "cpu/cpu_gc_x86.go",
+            "cpu/cpu_gc_x86.s",
+            "cpu/cpu_linux_noinit.go",
+            "cpu/cpu_other_arm64.go",
+            "cpu/cpu_other_x86.go",
+            "cpu/cpu_x86.go",
+            "cpu/endian_little.go",
+            "cpu/hwcap_linux.go",
+            "cpu/parse.go",
+            "cpu/runtime_auxv.go",
+            "cpu/runtime_auxv_go121.go",
+        ],
         "unix": [
             "unix/affinity_linux.go",
             "unix/aliases.go",
@@ -66,6 +84,13 @@ http_archive(
         ],
     },
     urls = ["https://proxy.golang.org/golang.org/x/sys/@v/v0.41.0.zip"],
+)
+
+go_library(
+    name = "cpu",
+    srcs = [":golang.org/x/sys__srcs[cpu]"],
+    package_name = "golang.org/x/sys/cpu",
+    visibility = ["PUBLIC"],
 )
 
 go_library(

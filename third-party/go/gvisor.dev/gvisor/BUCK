@@ -1,0 +1,961 @@
+http_archive(
+    name = "gvisor.dev/gvisor__srcs",
+    sha256 = "f325eeae7ec217a3379d2845999344533562ffe4f4ca204cc18a1f78037eb43b",
+    strip_prefix = "gvisor.dev/gvisor@v0.0.0-20250503011706-39ed1f5ac29c",
+    sub_targets = {
+        "pkg/atomicbitops": [
+            "pkg/atomicbitops/32b_64bit.go",
+            "pkg/atomicbitops/aligned_64bit.go",
+            "pkg/atomicbitops/atomicbitops.go",
+            "pkg/atomicbitops/atomicbitops_64bit_state_autogen.go",
+            "pkg/atomicbitops/atomicbitops_amd64.s",
+            "pkg/atomicbitops/atomicbitops_arm64.go",
+            "pkg/atomicbitops/atomicbitops_arm64.s",
+            "pkg/atomicbitops/atomicbitops_arm64_state_autogen.go",
+            "pkg/atomicbitops/atomicbitops_float64.go",
+        ],
+        "pkg/bits": [
+            "pkg/bits/bits.go",
+            "pkg/bits/bits32.go",
+            "pkg/bits/bits64.go",
+            "pkg/bits/uint64_arch.go",
+            "pkg/bits/uint64_arch_amd64_asm.s",
+            "pkg/bits/uint64_arch_arm64_asm.s",
+        ],
+        "pkg/buffer": [
+            "pkg/buffer/buffer.go",
+            "pkg/buffer/buffer_state.go",
+            "pkg/buffer/buffer_state_autogen.go",
+            "pkg/buffer/buffer_unsafe_state_autogen.go",
+            "pkg/buffer/chunk.go",
+            "pkg/buffer/chunk_refs.go",
+            "pkg/buffer/view.go",
+            "pkg/buffer/view_list.go",
+            "pkg/buffer/view_unsafe.go",
+        ],
+        "pkg/context": [
+            "pkg/context/context.go",
+            "pkg/context/context_state_autogen.go",
+        ],
+        "pkg/cpuid": [
+            "pkg/cpuid/cpuid.go",
+            "pkg/cpuid/cpuid_arm64.go",
+            "pkg/cpuid/cpuid_arm64_state_autogen.go",
+            "pkg/cpuid/cpuid_state_autogen.go",
+            "pkg/cpuid/features_arm64.go",
+            "pkg/cpuid/hwcap_arm64.go",
+            "pkg/cpuid/native_arm64.go",
+        ],
+        "pkg/gohacks": [
+            "pkg/gohacks/linkname_go113_unsafe.go",
+            "pkg/gohacks/noescape_unsafe.go",
+            "pkg/gohacks/slice_go120_unsafe.go",
+            "pkg/gohacks/string_go120_unsafe.go",
+        ],
+        "pkg/linewriter": [
+            "pkg/linewriter/linewriter.go",
+        ],
+        "pkg/log": [
+            "pkg/log/glog.go",
+            "pkg/log/json.go",
+            "pkg/log/json_k8s.go",
+            "pkg/log/log.go",
+            "pkg/log/rate_limited.go",
+        ],
+        "pkg/rand": [
+            "pkg/rand/rand.go",
+            "pkg/rand/rand_linux.go",
+            "pkg/rand/rand_linux_state_autogen.go",
+            "pkg/rand/rand_state_autogen.go",
+            "pkg/rand/rng.go",
+        ],
+        "pkg/refs": [
+            "pkg/refs/refcounter.go",
+            "pkg/refs/refs_map.go",
+            "pkg/refs/refs_state_autogen.go",
+        ],
+        "pkg/sleep": [
+            "pkg/sleep/sleep_unsafe.go",
+            "pkg/sleep/sleep_unsafe_state_autogen.go",
+        ],
+        "pkg/state": [
+            "pkg/state/addr_range.go",
+            "pkg/state/addr_set.go",
+            "pkg/state/complete_list.go",
+            "pkg/state/decode.go",
+            "pkg/state/decode_unsafe.go",
+            "pkg/state/deferred_list.go",
+            "pkg/state/encode.go",
+            "pkg/state/encode_unsafe.go",
+            "pkg/state/state.go",
+            "pkg/state/state_norace.go",
+            "pkg/state/stats.go",
+            "pkg/state/types.go",
+        ],
+        "pkg/state/wire": [
+            "pkg/state/wire/wire.go",
+        ],
+        "pkg/sync": [
+            "pkg/sync/aliases.go",
+            "pkg/sync/checklocks_off_unsafe.go",
+            "pkg/sync/fence.go",
+            "pkg/sync/fence_amd64.s",
+            "pkg/sync/fence_arm64.s",
+            "pkg/sync/gate_unsafe.go",
+            "pkg/sync/goyield_unsafe.go",
+            "pkg/sync/mutex_unsafe.go",
+            "pkg/sync/nocopy.go",
+            "pkg/sync/norace_unsafe.go",
+            "pkg/sync/runtime.go",
+            "pkg/sync/runtime_amd64.go",
+            "pkg/sync/runtime_constants.go",
+            "pkg/sync/runtime_exectracer2.go",
+            "pkg/sync/runtime_go124_unsafe.go",
+            "pkg/sync/runtime_other.go",
+            "pkg/sync/runtime_spinning_amd64.s",
+            "pkg/sync/runtime_spinning_other.s",
+            "pkg/sync/runtime_unsafe.go",
+            "pkg/sync/rwmutex_unsafe.go",
+            "pkg/sync/seqcount.go",
+            "pkg/sync/sync.go",
+        ],
+        "pkg/sync/locking": [
+            "pkg/sync/locking/atomicptrmap_ancestors_unsafe.go",
+            "pkg/sync/locking/atomicptrmap_goroutine_unsafe.go",
+            "pkg/sync/locking/lockdep_norace.go",
+            "pkg/sync/locking/locking.go",
+        ],
+        "pkg/tcpip": [
+            "pkg/tcpip/errors.go",
+            "pkg/tcpip/errors_linux.go",
+            "pkg/tcpip/route_list.go",
+            "pkg/tcpip/sock_err_list.go",
+            "pkg/tcpip/socketops.go",
+            "pkg/tcpip/stdclock.go",
+            "pkg/tcpip/stdclock_state.go",
+            "pkg/tcpip/tcpip.go",
+            "pkg/tcpip/tcpip_linux_state_autogen.go",
+            "pkg/tcpip/tcpip_state.go",
+            "pkg/tcpip/tcpip_state_autogen.go",
+            "pkg/tcpip/timer.go",
+        ],
+        "pkg/tcpip/adapters/gonet": [
+            "pkg/tcpip/adapters/gonet/gonet.go",
+            "pkg/tcpip/adapters/gonet/gonet_state_autogen.go",
+        ],
+        "pkg/tcpip/checksum": [
+            "pkg/tcpip/checksum/checksum.go",
+            "pkg/tcpip/checksum/checksum_state_autogen.go",
+            "pkg/tcpip/checksum/checksum_unsafe.go",
+            "pkg/tcpip/checksum/checksum_unsafe_state_autogen.go",
+        ],
+        "pkg/tcpip/hash/jenkins": [
+            "pkg/tcpip/hash/jenkins/jenkins.go",
+            "pkg/tcpip/hash/jenkins/jenkins_state_autogen.go",
+        ],
+        "pkg/tcpip/header": [
+            "pkg/tcpip/header/arp.go",
+            "pkg/tcpip/header/checksum.go",
+            "pkg/tcpip/header/datagram.go",
+            "pkg/tcpip/header/eth.go",
+            "pkg/tcpip/header/gue.go",
+            "pkg/tcpip/header/header_state_autogen.go",
+            "pkg/tcpip/header/icmpv4.go",
+            "pkg/tcpip/header/icmpv6.go",
+            "pkg/tcpip/header/igmp.go",
+            "pkg/tcpip/header/igmpv3.go",
+            "pkg/tcpip/header/interfaces.go",
+            "pkg/tcpip/header/ipv4.go",
+            "pkg/tcpip/header/ipv6.go",
+            "pkg/tcpip/header/ipv6_extension_headers.go",
+            "pkg/tcpip/header/ipv6_fragment.go",
+            "pkg/tcpip/header/mld.go",
+            "pkg/tcpip/header/mldv2.go",
+            "pkg/tcpip/header/mldv2_igmpv3_common.go",
+            "pkg/tcpip/header/ndp_neighbor_advert.go",
+            "pkg/tcpip/header/ndp_neighbor_solicit.go",
+            "pkg/tcpip/header/ndp_options.go",
+            "pkg/tcpip/header/ndp_router_advert.go",
+            "pkg/tcpip/header/ndp_router_solicit.go",
+            "pkg/tcpip/header/ndpoptionidentifier_string.go",
+            "pkg/tcpip/header/tcp.go",
+            "pkg/tcpip/header/udp.go",
+            "pkg/tcpip/header/virtionet.go",
+        ],
+        "pkg/tcpip/header/parse": [
+            "pkg/tcpip/header/parse/parse.go",
+            "pkg/tcpip/header/parse/parse_state_autogen.go",
+        ],
+        "pkg/tcpip/internal/tcp": [
+            "pkg/tcpip/internal/tcp/tcp.go",
+            "pkg/tcpip/internal/tcp/tcp_state_autogen.go",
+        ],
+        "pkg/tcpip/link/channel": [
+            "pkg/tcpip/link/channel/channel.go",
+            "pkg/tcpip/link/channel/channel_state_autogen.go",
+            "pkg/tcpip/link/channel/endpoint_mutex.go",
+            "pkg/tcpip/link/channel/queue_mutex.go",
+        ],
+        "pkg/tcpip/network/hash": [
+            "pkg/tcpip/network/hash/hash.go",
+            "pkg/tcpip/network/hash/hash_state_autogen.go",
+        ],
+        "pkg/tcpip/network/internal/fragmentation": [
+            "pkg/tcpip/network/internal/fragmentation/fragmentation.go",
+            "pkg/tcpip/network/internal/fragmentation/fragmentation_state_autogen.go",
+            "pkg/tcpip/network/internal/fragmentation/reassembler.go",
+            "pkg/tcpip/network/internal/fragmentation/reassembler_list.go",
+        ],
+        "pkg/tcpip/network/internal/ip": [
+            "pkg/tcpip/network/internal/ip/duplicate_address_detection.go",
+            "pkg/tcpip/network/internal/ip/errors.go",
+            "pkg/tcpip/network/internal/ip/generic_multicast_protocol.go",
+            "pkg/tcpip/network/internal/ip/ip_state_autogen.go",
+            "pkg/tcpip/network/internal/ip/stats.go",
+        ],
+        "pkg/tcpip/network/internal/multicast": [
+            "pkg/tcpip/network/internal/multicast/multicast_state_autogen.go",
+            "pkg/tcpip/network/internal/multicast/route_table.go",
+        ],
+        "pkg/tcpip/network/ipv4": [
+            "pkg/tcpip/network/ipv4/icmp.go",
+            "pkg/tcpip/network/ipv4/igmp.go",
+            "pkg/tcpip/network/ipv4/ipv4.go",
+            "pkg/tcpip/network/ipv4/ipv4_state_autogen.go",
+            "pkg/tcpip/network/ipv4/stats.go",
+        ],
+        "pkg/tcpip/network/ipv6": [
+            "pkg/tcpip/network/ipv6/dhcpv6configurationfromndpra_string.go",
+            "pkg/tcpip/network/ipv6/icmp.go",
+            "pkg/tcpip/network/ipv6/ipv6.go",
+            "pkg/tcpip/network/ipv6/ipv6_state_autogen.go",
+            "pkg/tcpip/network/ipv6/mld.go",
+            "pkg/tcpip/network/ipv6/ndp.go",
+            "pkg/tcpip/network/ipv6/stats.go",
+        ],
+        "pkg/tcpip/ports": [
+            "pkg/tcpip/ports/flags.go",
+            "pkg/tcpip/ports/ports.go",
+            "pkg/tcpip/ports/ports_state_autogen.go",
+        ],
+        "pkg/tcpip/seqnum": [
+            "pkg/tcpip/seqnum/seqnum.go",
+            "pkg/tcpip/seqnum/seqnum_state_autogen.go",
+        ],
+        "pkg/tcpip/stack": [
+            "pkg/tcpip/stack/address_state_mutex.go",
+            "pkg/tcpip/stack/address_state_refs.go",
+            "pkg/tcpip/stack/addressable_endpoint_state.go",
+            "pkg/tcpip/stack/addressable_endpoint_state_mutex.go",
+            "pkg/tcpip/stack/bridge.go",
+            "pkg/tcpip/stack/bridge_mutex.go",
+            "pkg/tcpip/stack/bucket_mutex.go",
+            "pkg/tcpip/stack/cleanup_endpoints_mutex.go",
+            "pkg/tcpip/stack/conn_mutex.go",
+            "pkg/tcpip/stack/conn_track_mutex.go",
+            "pkg/tcpip/stack/conntrack.go",
+            "pkg/tcpip/stack/endpoints_by_nic_mutex.go",
+            "pkg/tcpip/stack/headertype_string.go",
+            "pkg/tcpip/stack/hook_string.go",
+            "pkg/tcpip/stack/icmp_rate_limit.go",
+            "pkg/tcpip/stack/iptables.go",
+            "pkg/tcpip/stack/iptables_mutex.go",
+            "pkg/tcpip/stack/iptables_targets.go",
+            "pkg/tcpip/stack/iptables_types.go",
+            "pkg/tcpip/stack/multi_port_endpoint_mutex.go",
+            "pkg/tcpip/stack/neighbor_cache.go",
+            "pkg/tcpip/stack/neighbor_cache_mutex.go",
+            "pkg/tcpip/stack/neighbor_entry.go",
+            "pkg/tcpip/stack/neighbor_entry_list.go",
+            "pkg/tcpip/stack/neighbor_entry_mutex.go",
+            "pkg/tcpip/stack/neighborstate_string.go",
+            "pkg/tcpip/stack/nic.go",
+            "pkg/tcpip/stack/nic_mutex.go",
+            "pkg/tcpip/stack/nic_stats.go",
+            "pkg/tcpip/stack/nud.go",
+            "pkg/tcpip/stack/packet_buffer.go",
+            "pkg/tcpip/stack/packet_buffer_list.go",
+            "pkg/tcpip/stack/packet_buffer_refs.go",
+            "pkg/tcpip/stack/packet_buffer_unsafe.go",
+            "pkg/tcpip/stack/packet_endpoint_list_mutex.go",
+            "pkg/tcpip/stack/packet_eps_mutex.go",
+            "pkg/tcpip/stack/packets_pending_link_resolution_mutex.go",
+            "pkg/tcpip/stack/pending_packets.go",
+            "pkg/tcpip/stack/rand.go",
+            "pkg/tcpip/stack/registration.go",
+            "pkg/tcpip/stack/route.go",
+            "pkg/tcpip/stack/route_mutex.go",
+            "pkg/tcpip/stack/route_stack_mutex.go",
+            "pkg/tcpip/stack/save_restore.go",
+            "pkg/tcpip/stack/stack.go",
+            "pkg/tcpip/stack/stack_mutex.go",
+            "pkg/tcpip/stack/stack_options.go",
+            "pkg/tcpip/stack/stack_state_autogen.go",
+            "pkg/tcpip/stack/stack_unsafe_state_autogen.go",
+            "pkg/tcpip/stack/state_conn_mutex.go",
+            "pkg/tcpip/stack/transport_demuxer.go",
+            "pkg/tcpip/stack/transport_endpoints_mutex.go",
+            "pkg/tcpip/stack/tuple_list.go",
+        ],
+        "pkg/tcpip/transport": [
+            "pkg/tcpip/transport/datagram.go",
+            "pkg/tcpip/transport/transport.go",
+            "pkg/tcpip/transport/transport_state_autogen.go",
+        ],
+        "pkg/tcpip/transport/icmp": [
+            "pkg/tcpip/transport/icmp/endpoint.go",
+            "pkg/tcpip/transport/icmp/endpoint_state.go",
+            "pkg/tcpip/transport/icmp/icmp_packet_list.go",
+            "pkg/tcpip/transport/icmp/icmp_state_autogen.go",
+            "pkg/tcpip/transport/icmp/protocol.go",
+        ],
+        "pkg/tcpip/transport/internal/network": [
+            "pkg/tcpip/transport/internal/network/endpoint.go",
+            "pkg/tcpip/transport/internal/network/endpoint_state.go",
+            "pkg/tcpip/transport/internal/network/network_state_autogen.go",
+        ],
+        "pkg/tcpip/transport/internal/noop": [
+            "pkg/tcpip/transport/internal/noop/endpoint.go",
+            "pkg/tcpip/transport/internal/noop/noop_state_autogen.go",
+        ],
+        "pkg/tcpip/transport/packet": [
+            "pkg/tcpip/transport/packet/endpoint.go",
+            "pkg/tcpip/transport/packet/endpoint_mutex.go",
+            "pkg/tcpip/transport/packet/endpoint_rcv_mutex.go",
+            "pkg/tcpip/transport/packet/endpoint_state.go",
+            "pkg/tcpip/transport/packet/last_error_mutex.go",
+            "pkg/tcpip/transport/packet/packet_list.go",
+            "pkg/tcpip/transport/packet/packet_mmap_mutex.go",
+            "pkg/tcpip/transport/packet/packet_state_autogen.go",
+        ],
+        "pkg/tcpip/transport/raw": [
+            "pkg/tcpip/transport/raw/endpoint.go",
+            "pkg/tcpip/transport/raw/endpoint_state.go",
+            "pkg/tcpip/transport/raw/protocol.go",
+            "pkg/tcpip/transport/raw/raw_packet_list.go",
+            "pkg/tcpip/transport/raw/raw_state_autogen.go",
+        ],
+        "pkg/tcpip/transport/tcp": [
+            "pkg/tcpip/transport/tcp/accept.go",
+            "pkg/tcpip/transport/tcp/connect.go",
+            "pkg/tcpip/transport/tcp/connect_unsafe.go",
+            "pkg/tcpip/transport/tcp/cubic.go",
+            "pkg/tcpip/transport/tcp/dispatcher.go",
+            "pkg/tcpip/transport/tcp/endpoint.go",
+            "pkg/tcpip/transport/tcp/endpoint_state.go",
+            "pkg/tcpip/transport/tcp/forwarder.go",
+            "pkg/tcpip/transport/tcp/protocol.go",
+            "pkg/tcpip/transport/tcp/rack.go",
+            "pkg/tcpip/transport/tcp/rcv.go",
+            "pkg/tcpip/transport/tcp/reno.go",
+            "pkg/tcpip/transport/tcp/reno_recovery.go",
+            "pkg/tcpip/transport/tcp/sack.go",
+            "pkg/tcpip/transport/tcp/sack_recovery.go",
+            "pkg/tcpip/transport/tcp/sack_scoreboard.go",
+            "pkg/tcpip/transport/tcp/segment.go",
+            "pkg/tcpip/transport/tcp/segment_heap.go",
+            "pkg/tcpip/transport/tcp/segment_queue.go",
+            "pkg/tcpip/transport/tcp/segment_state.go",
+            "pkg/tcpip/transport/tcp/segment_unsafe.go",
+            "pkg/tcpip/transport/tcp/snd.go",
+            "pkg/tcpip/transport/tcp/state.go",
+            "pkg/tcpip/transport/tcp/tcp_endpoint_list.go",
+            "pkg/tcpip/transport/tcp/tcp_segment_list.go",
+            "pkg/tcpip/transport/tcp/tcp_segment_refs.go",
+            "pkg/tcpip/transport/tcp/tcp_state_autogen.go",
+            "pkg/tcpip/transport/tcp/tcp_unsafe_state_autogen.go",
+            "pkg/tcpip/transport/tcp/timer.go",
+        ],
+        "pkg/tcpip/transport/tcpconntrack": [
+            "pkg/tcpip/transport/tcpconntrack/tcp_conntrack.go",
+            "pkg/tcpip/transport/tcpconntrack/tcpconntrack_state_autogen.go",
+        ],
+        "pkg/tcpip/transport/udp": [
+            "pkg/tcpip/transport/udp/endpoint.go",
+            "pkg/tcpip/transport/udp/endpoint_state.go",
+            "pkg/tcpip/transport/udp/forwarder.go",
+            "pkg/tcpip/transport/udp/protocol.go",
+            "pkg/tcpip/transport/udp/udp_packet_list.go",
+            "pkg/tcpip/transport/udp/udp_state_autogen.go",
+        ],
+        "pkg/waiter": [
+            "pkg/waiter/waiter.go",
+            "pkg/waiter/waiter_list.go",
+            "pkg/waiter/waiter_state_autogen.go",
+        ],
+    },
+    urls = ["https://proxy.golang.org/gvisor.dev/gvisor/@v/v0.0.0-20250503011706-39ed1f5ac29c.zip"],
+)
+
+go_library(
+    name = "pkg/atomicbitops",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/atomicbitops]"],
+    deps = [
+        "//third-party/go/golang.org/x/sys:cpu",
+        ":pkg/cpuid",
+        ":pkg/state",
+        ":pkg/sync",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/atomicbitops",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "pkg/bits",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/bits]"],
+    package_name = "gvisor.dev/gvisor/pkg/bits",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "pkg/buffer",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/buffer]"],
+    deps = [
+        ":pkg/atomicbitops",
+        ":pkg/bits",
+        ":pkg/refs",
+        ":pkg/state",
+        ":pkg/sync",
+        ":pkg/tcpip/checksum",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/buffer",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "pkg/context",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/context]"],
+    deps = [
+        ":pkg/log",
+        ":pkg/waiter",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/context",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "pkg/cpuid",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/cpuid]"],
+    deps = [
+        ":pkg/log",
+        ":pkg/state",
+        ":pkg/sync",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/cpuid",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "pkg/gohacks",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/gohacks]"],
+    package_name = "gvisor.dev/gvisor/pkg/gohacks",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "pkg/linewriter",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/linewriter]"],
+    deps = [
+        ":pkg/sync",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/linewriter",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "pkg/log",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/log]"],
+    deps = [
+        "//third-party/go/golang.org/x/time:rate",
+        ":pkg/linewriter",
+        ":pkg/sync",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/log",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "pkg/rand",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/rand]"],
+    deps = [
+        "//third-party/go/golang.org/x/sys:unix",
+        ":pkg/sync",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/rand",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "pkg/refs",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/refs]"],
+    deps = [
+        ":pkg/atomicbitops",
+        ":pkg/context",
+        ":pkg/log",
+        ":pkg/sync",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/refs",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "pkg/sleep",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/sleep]"],
+    deps = [
+        ":pkg/state",
+        ":pkg/sync",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/sleep",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "pkg/state",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/state]"],
+    deps = [
+        ":pkg/state/wire",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/state",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "pkg/state/wire",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/state/wire]"],
+    deps = [
+        ":pkg/gohacks",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/state/wire",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "pkg/sync",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/sync]"],
+    deps = [
+        ":pkg/gohacks",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/sync",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "pkg/sync/locking",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/sync/locking]"],
+    deps = [
+        ":pkg/gohacks",
+        ":pkg/sync",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/sync/locking",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "pkg/tcpip",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/tcpip]"],
+    deps = [
+        "//third-party/go/golang.org/x/sys:unix",
+        ":pkg/atomicbitops",
+        ":pkg/buffer",
+        ":pkg/rand",
+        ":pkg/state",
+        ":pkg/sync",
+        ":pkg/waiter",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/tcpip",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "pkg/tcpip/adapters/gonet",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/tcpip/adapters/gonet]"],
+    deps = [
+        ":pkg/sync",
+        ":pkg/tcpip",
+        ":pkg/tcpip/stack",
+        ":pkg/tcpip/transport/tcp",
+        ":pkg/tcpip/transport/udp",
+        ":pkg/waiter",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/tcpip/adapters/gonet",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "pkg/tcpip/checksum",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/tcpip/checksum]"],
+    package_name = "gvisor.dev/gvisor/pkg/tcpip/checksum",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "pkg/tcpip/hash/jenkins",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/tcpip/hash/jenkins]"],
+    package_name = "gvisor.dev/gvisor/pkg/tcpip/hash/jenkins",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "pkg/tcpip/header",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/tcpip/header]"],
+    deps = [
+        "//third-party/go/github.com/google/btree:btree",
+        ":pkg/buffer",
+        ":pkg/state",
+        ":pkg/tcpip",
+        ":pkg/tcpip/checksum",
+        ":pkg/tcpip/seqnum",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/tcpip/header",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "pkg/tcpip/header/parse",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/tcpip/header/parse]"],
+    deps = [
+        ":pkg/tcpip",
+        ":pkg/tcpip/header",
+        ":pkg/tcpip/stack",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/tcpip/header/parse",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "pkg/tcpip/internal/tcp",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/tcpip/internal/tcp]"],
+    deps = [
+        ":pkg/state",
+        ":pkg/tcpip",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/tcpip/internal/tcp",
+    visibility = ["//third-party/go/gvisor.dev/gvisor/..."],
+)
+
+go_library(
+    name = "pkg/tcpip/link/channel",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/tcpip/link/channel]"],
+    deps = [
+        ":pkg/state",
+        ":pkg/sync",
+        ":pkg/sync/locking",
+        ":pkg/tcpip",
+        ":pkg/tcpip/header",
+        ":pkg/tcpip/stack",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/tcpip/link/channel",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "pkg/tcpip/network/hash",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/tcpip/network/hash]"],
+    deps = [
+        ":pkg/rand",
+        ":pkg/tcpip/header",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/tcpip/network/hash",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "pkg/tcpip/network/internal/fragmentation",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/tcpip/network/internal/fragmentation]"],
+    deps = [
+        ":pkg/buffer",
+        ":pkg/log",
+        ":pkg/state",
+        ":pkg/sync",
+        ":pkg/tcpip",
+        ":pkg/tcpip/stack",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/tcpip/network/internal/fragmentation",
+    visibility = ["//third-party/go/gvisor.dev/gvisor/..."],
+)
+
+go_library(
+    name = "pkg/tcpip/network/internal/ip",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/tcpip/network/internal/ip]"],
+    deps = [
+        ":pkg/state",
+        ":pkg/sync",
+        ":pkg/tcpip",
+        ":pkg/tcpip/header",
+        ":pkg/tcpip/stack",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/tcpip/network/internal/ip",
+    visibility = ["//third-party/go/gvisor.dev/gvisor/..."],
+)
+
+go_library(
+    name = "pkg/tcpip/network/internal/multicast",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/tcpip/network/internal/multicast]"],
+    deps = [
+        ":pkg/state",
+        ":pkg/tcpip",
+        ":pkg/tcpip/stack",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/tcpip/network/internal/multicast",
+    visibility = ["//third-party/go/gvisor.dev/gvisor/..."],
+)
+
+go_library(
+    name = "pkg/tcpip/network/ipv4",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/tcpip/network/ipv4]"],
+    deps = [
+        ":pkg/atomicbitops",
+        ":pkg/buffer",
+        ":pkg/log",
+        ":pkg/state",
+        ":pkg/sync",
+        ":pkg/tcpip",
+        ":pkg/tcpip/checksum",
+        ":pkg/tcpip/header",
+        ":pkg/tcpip/header/parse",
+        ":pkg/tcpip/network/hash",
+        ":pkg/tcpip/network/internal/fragmentation",
+        ":pkg/tcpip/network/internal/ip",
+        ":pkg/tcpip/network/internal/multicast",
+        ":pkg/tcpip/stack",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/tcpip/network/ipv4",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "pkg/tcpip/network/ipv6",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/tcpip/network/ipv6]"],
+    deps = [
+        ":pkg/atomicbitops",
+        ":pkg/buffer",
+        ":pkg/state",
+        ":pkg/sync",
+        ":pkg/tcpip",
+        ":pkg/tcpip/header",
+        ":pkg/tcpip/header/parse",
+        ":pkg/tcpip/network/internal/fragmentation",
+        ":pkg/tcpip/network/internal/ip",
+        ":pkg/tcpip/network/internal/multicast",
+        ":pkg/tcpip/stack",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/tcpip/network/ipv6",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "pkg/tcpip/ports",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/tcpip/ports]"],
+    deps = [
+        ":pkg/rand",
+        ":pkg/state",
+        ":pkg/sync",
+        ":pkg/tcpip",
+        ":pkg/tcpip/header",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/tcpip/ports",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "pkg/tcpip/seqnum",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/tcpip/seqnum]"],
+    package_name = "gvisor.dev/gvisor/pkg/tcpip/seqnum",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "pkg/tcpip/stack",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/tcpip/stack]"],
+    deps = [
+        "//third-party/go/golang.org/x/time:rate",
+        ":pkg/atomicbitops",
+        ":pkg/buffer",
+        ":pkg/log",
+        ":pkg/rand",
+        ":pkg/refs",
+        ":pkg/state",
+        ":pkg/sync",
+        ":pkg/sync/locking",
+        ":pkg/tcpip",
+        ":pkg/tcpip/hash/jenkins",
+        ":pkg/tcpip/header",
+        ":pkg/tcpip/ports",
+        ":pkg/tcpip/transport/tcpconntrack",
+        ":pkg/waiter",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/tcpip/stack",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "pkg/tcpip/transport",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/tcpip/transport]"],
+    deps = [
+        ":pkg/tcpip",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/tcpip/transport",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "pkg/tcpip/transport/icmp",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/tcpip/transport/icmp]"],
+    deps = [
+        ":pkg/buffer",
+        ":pkg/state",
+        ":pkg/sync",
+        ":pkg/tcpip",
+        ":pkg/tcpip/checksum",
+        ":pkg/tcpip/header",
+        ":pkg/tcpip/ports",
+        ":pkg/tcpip/stack",
+        ":pkg/tcpip/transport",
+        ":pkg/tcpip/transport/internal/network",
+        ":pkg/tcpip/transport/raw",
+        ":pkg/waiter",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/tcpip/transport/icmp",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "pkg/tcpip/transport/internal/network",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/tcpip/transport/internal/network]"],
+    deps = [
+        ":pkg/atomicbitops",
+        ":pkg/buffer",
+        ":pkg/state",
+        ":pkg/sync",
+        ":pkg/tcpip",
+        ":pkg/tcpip/header",
+        ":pkg/tcpip/stack",
+        ":pkg/tcpip/transport",
+        ":pkg/waiter",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/tcpip/transport/internal/network",
+    visibility = ["//third-party/go/gvisor.dev/gvisor/..."],
+)
+
+go_library(
+    name = "pkg/tcpip/transport/internal/noop",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/tcpip/transport/internal/noop]"],
+    deps = [
+        ":pkg/state",
+        ":pkg/tcpip",
+        ":pkg/tcpip/stack",
+        ":pkg/waiter",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/tcpip/transport/internal/noop",
+    visibility = ["//third-party/go/gvisor.dev/gvisor/..."],
+)
+
+go_library(
+    name = "pkg/tcpip/transport/packet",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/tcpip/transport/packet]"],
+    deps = [
+        ":pkg/buffer",
+        ":pkg/state",
+        ":pkg/sync",
+        ":pkg/sync/locking",
+        ":pkg/tcpip",
+        ":pkg/tcpip/header",
+        ":pkg/tcpip/stack",
+        ":pkg/waiter",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/tcpip/transport/packet",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "pkg/tcpip/transport/raw",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/tcpip/transport/raw]"],
+    deps = [
+        ":pkg/buffer",
+        ":pkg/state",
+        ":pkg/sync",
+        ":pkg/tcpip",
+        ":pkg/tcpip/checksum",
+        ":pkg/tcpip/header",
+        ":pkg/tcpip/stack",
+        ":pkg/tcpip/transport",
+        ":pkg/tcpip/transport/internal/network",
+        ":pkg/tcpip/transport/internal/noop",
+        ":pkg/tcpip/transport/packet",
+        ":pkg/waiter",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/tcpip/transport/raw",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "pkg/tcpip/transport/tcp",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/tcpip/transport/tcp]"],
+    deps = [
+        "//third-party/go/github.com/google/btree:btree",
+        ":pkg/atomicbitops",
+        ":pkg/buffer",
+        ":pkg/log",
+        ":pkg/refs",
+        ":pkg/sleep",
+        ":pkg/state",
+        ":pkg/sync",
+        ":pkg/tcpip",
+        ":pkg/tcpip/checksum",
+        ":pkg/tcpip/hash/jenkins",
+        ":pkg/tcpip/header",
+        ":pkg/tcpip/header/parse",
+        ":pkg/tcpip/internal/tcp",
+        ":pkg/tcpip/ports",
+        ":pkg/tcpip/seqnum",
+        ":pkg/tcpip/stack",
+        ":pkg/tcpip/transport/raw",
+        ":pkg/waiter",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/tcpip/transport/tcp",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "pkg/tcpip/transport/tcpconntrack",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/tcpip/transport/tcpconntrack]"],
+    deps = [
+        ":pkg/state",
+        ":pkg/tcpip/header",
+        ":pkg/tcpip/seqnum",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/tcpip/transport/tcpconntrack",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "pkg/tcpip/transport/udp",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/tcpip/transport/udp]"],
+    deps = [
+        ":pkg/state",
+        ":pkg/sync",
+        ":pkg/tcpip",
+        ":pkg/tcpip/checksum",
+        ":pkg/tcpip/header",
+        ":pkg/tcpip/header/parse",
+        ":pkg/tcpip/ports",
+        ":pkg/tcpip/stack",
+        ":pkg/tcpip/transport",
+        ":pkg/tcpip/transport/internal/network",
+        ":pkg/tcpip/transport/raw",
+        ":pkg/waiter",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/tcpip/transport/udp",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "pkg/waiter",
+    srcs = [":gvisor.dev/gvisor__srcs[pkg/waiter]"],
+    deps = [
+        ":pkg/state",
+        ":pkg/sync",
+    ],
+    package_name = "gvisor.dev/gvisor/pkg/waiter",
+    visibility = ["PUBLIC"],
+)

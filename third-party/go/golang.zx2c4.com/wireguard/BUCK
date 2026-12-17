@@ -1,0 +1,193 @@
+http_archive(
+    name = "golang.zx2c4.com/wireguard__srcs",
+    sha256 = "e370e340c37f7b35d35f56d06c8a489613f2b02bf52146bbda6a55336c8b05f6",
+    strip_prefix = "golang.zx2c4.com/wireguard@v0.0.0-20261024220952-b3bc704ef0ee",
+    sub_targets = {
+        "conn": [
+            "conn/bind_std.go",
+            "conn/conn.go",
+            "conn/controlfns.go",
+            "conn/controlfns_linux.go",
+            "conn/controlfns_unix.go",
+            "conn/default.go",
+            "conn/errors_default.go",
+            "conn/errors_linux.go",
+            "conn/features_default.go",
+            "conn/features_linux.go",
+            "conn/gso_default.go",
+            "conn/gso_linux.go",
+            "conn/mark_default.go",
+            "conn/mark_unix.go",
+            "conn/sticky_default.go",
+            "conn/sticky_linux.go",
+        ],
+        "device": [
+            "device/allowedips.go",
+            "device/channels.go",
+            "device/constants.go",
+            "device/cookie.go",
+            "device/device.go",
+            "device/devicestate_string.go",
+            "device/indextable.go",
+            "device/ip.go",
+            "device/keypair.go",
+            "device/logger.go",
+            "device/mobilequirks.go",
+            "device/noise-helpers.go",
+            "device/noise-protocol.go",
+            "device/noise-types.go",
+            "device/peer.go",
+            "device/pools.go",
+            "device/queueconstants_default.go",
+            "device/receive.go",
+            "device/send.go",
+            "device/sticky_default.go",
+            "device/sticky_linux.go",
+            "device/timers.go",
+            "device/tun.go",
+            "device/uapi.go",
+        ],
+        "ipc": [
+            "ipc/uapi_bsd.go",
+            "ipc/uapi_linux.go",
+            "ipc/uapi_unix.go",
+        ],
+        "ratelimiter": [
+            "ratelimiter/ratelimiter.go",
+        ],
+        "replay": [
+            "replay/replay.go",
+        ],
+        "rwcancel": [
+            "rwcancel/rwcancel.go",
+        ],
+        "tai64n": [
+            "tai64n/tai64n.go",
+        ],
+        "tun": [
+            "tun/checksum.go",
+            "tun/errors.go",
+            "tun/offload_linux.go",
+            "tun/operateonfd.go",
+            "tun/tun.go",
+            "tun/tun_darwin.go",
+            "tun/tun_linux.go",
+        ],
+        "tun/netstack": [
+            "tun/netstack/tun.go",
+        ],
+    },
+    urls = ["https://proxy.golang.org/golang.zx2c4.com/wireguard/@v/v0.0.0-20261024220952-b3bc704ef0ee.zip"],
+)
+
+go_library(
+    name = "conn",
+    srcs = [":golang.zx2c4.com/wireguard__srcs[conn]"],
+    deps = [
+        "//third-party/go/golang.org/x/net:ipv4",
+        "//third-party/go/golang.org/x/net:ipv6",
+        "//third-party/go/golang.org/x/sys:unix",
+    ],
+    package_name = "golang.zx2c4.com/wireguard/conn",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "device",
+    srcs = [":golang.zx2c4.com/wireguard__srcs[device]"],
+    deps = [
+        "//third-party/go/golang.org/x/crypto:blake2s",
+        "//third-party/go/golang.org/x/crypto:chacha20poly1305",
+        "//third-party/go/golang.org/x/crypto:curve25519",
+        "//third-party/go/golang.org/x/crypto:poly1305",
+        "//third-party/go/golang.org/x/net:ipv4",
+        "//third-party/go/golang.org/x/net:ipv6",
+        "//third-party/go/golang.org/x/sys:unix",
+        ":conn",
+        ":ipc",
+        ":ratelimiter",
+        ":replay",
+        ":rwcancel",
+        ":tai64n",
+        ":tun",
+    ],
+    package_name = "golang.zx2c4.com/wireguard/device",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "ipc",
+    srcs = [":golang.zx2c4.com/wireguard__srcs[ipc]"],
+    deps = [
+        "//third-party/go/golang.org/x/sys:unix",
+        ":rwcancel",
+    ],
+    package_name = "golang.zx2c4.com/wireguard/ipc",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "ratelimiter",
+    srcs = [":golang.zx2c4.com/wireguard__srcs[ratelimiter]"],
+    package_name = "golang.zx2c4.com/wireguard/ratelimiter",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "replay",
+    srcs = [":golang.zx2c4.com/wireguard__srcs[replay]"],
+    package_name = "golang.zx2c4.com/wireguard/replay",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "rwcancel",
+    srcs = [":golang.zx2c4.com/wireguard__srcs[rwcancel]"],
+    deps = [
+        "//third-party/go/golang.org/x/sys:unix",
+    ],
+    package_name = "golang.zx2c4.com/wireguard/rwcancel",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "tai64n",
+    srcs = [":golang.zx2c4.com/wireguard__srcs[tai64n]"],
+    package_name = "golang.zx2c4.com/wireguard/tai64n",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "tun",
+    srcs = [":golang.zx2c4.com/wireguard__srcs[tun]"],
+    deps = [
+        "//third-party/go/golang.org/x/sys:unix",
+        ":conn",
+        ":rwcancel",
+    ],
+    package_name = "golang.zx2c4.com/wireguard/tun",
+    visibility = ["PUBLIC"],
+)
+
+go_library(
+    name = "tun/netstack",
+    srcs = [":golang.zx2c4.com/wireguard__srcs[tun/netstack]"],
+    deps = [
+        "//third-party/go/golang.org/x/net:dns/dnsmessage",
+        "//third-party/go/gvisor.dev/gvisor:pkg/buffer",
+        "//third-party/go/gvisor.dev/gvisor:pkg/tcpip",
+        "//third-party/go/gvisor.dev/gvisor:pkg/tcpip/adapters/gonet",
+        "//third-party/go/gvisor.dev/gvisor:pkg/tcpip/header",
+        "//third-party/go/gvisor.dev/gvisor:pkg/tcpip/link/channel",
+        "//third-party/go/gvisor.dev/gvisor:pkg/tcpip/network/ipv4",
+        "//third-party/go/gvisor.dev/gvisor:pkg/tcpip/network/ipv6",
+        "//third-party/go/gvisor.dev/gvisor:pkg/tcpip/stack",
+        "//third-party/go/gvisor.dev/gvisor:pkg/tcpip/transport/icmp",
+        "//third-party/go/gvisor.dev/gvisor:pkg/tcpip/transport/tcp",
+        "//third-party/go/gvisor.dev/gvisor:pkg/tcpip/transport/udp",
+        "//third-party/go/gvisor.dev/gvisor:pkg/waiter",
+        ":tun",
+    ],
+    package_name = "golang.zx2c4.com/wireguard/tun/netstack",
+    visibility = ["PUBLIC"],
+)

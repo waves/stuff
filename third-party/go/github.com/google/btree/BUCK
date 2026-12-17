@@ -1,0 +1,18 @@
+http_archive(
+    name = "github.com/google/btree__srcs",
+    sha256 = "faee8550c5fffb4ae1dadde5ccaccb13298726f9fad226bb4eed0c03c90a481d",
+    strip_prefix = "github.com/google/btree@v1.1.2",
+    sub_targets = {
+        ".": [
+            "btree_generic.go",
+        ],
+    },
+    urls = ["https://proxy.golang.org/github.com/google/btree/@v/v1.1.2.zip"],
+)
+
+go_library(
+    name = "btree",
+    srcs = [":github.com/google/btree__srcs[.]"],
+    package_name = "github.com/google/btree",
+    visibility = ["PUBLIC"],
+)

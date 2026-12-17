@@ -11,6 +11,7 @@ dotfiles(
             "//sprite-hacks/bin:git-remote-sprite",
             "//sprite-hacks/bin:jj-sprite-workspace",
             "//sprite-hacks/bin:sprite-claude",
+            "//wgcat:wgcat",
         ],
         "~/.config/direnv": glob([".config/direnv/*.toml"]),
         "~/.config/fish/completions": glob([".config/fish/completions/*.fish"]),

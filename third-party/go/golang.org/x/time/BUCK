@@ -1,0 +1,19 @@
+http_archive(
+    name = "golang.org/x/time__srcs",
+    sha256 = "ce9157f4961055bd942bbb02666ca5be9f92c92f8e64361aede9d1090df44464",
+    strip_prefix = "golang.org/x/time@v0.7.0",
+    sub_targets = {
+        "rate": [
+            "rate/rate.go",
+            "rate/sometimes.go",
+        ],
+    },
+    urls = ["https://proxy.golang.org/golang.org/x/time/@v/v0.7.0.zip"],
+)
+
+go_library(
+    name = "rate",
+    srcs = [":golang.org/x/time__srcs[rate]"],
+    package_name = "golang.org/x/time/rate",
+    visibility = ["PUBLIC"],
+)
