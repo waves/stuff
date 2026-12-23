@@ -1,0 +1,9 @@
+load("@toolchains//deno:rules.bzl", "deno_binary")
+
+deno_binary(
+    name = "nunjucks_template",
+    main = "nunjucks_template.ts",
+    npm_deps = ["//third-party/js/npm/nunjucks:nunjucks"],
+    permissions = ["read", "write", "env"],
+    visibility = ["//codepad/..."],
+)

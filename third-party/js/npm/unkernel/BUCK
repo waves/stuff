@@ -1,0 +1,21 @@
+load("@toolchains//deno:npm.bzl", "npm_package")
+
+npm_package(
+    name = "unkernel-0.3.0-261211-8c60aa6",
+    package = "unkernel",
+    sha256 = "8171889657a74a951d824f1bc9ab8b0347b3f124aa313a3cf4f6acd64ec75a74",
+    version = "0.3.0-261211-8c60aa6",
+)
+
+alias(
+    name = "unkernel",
+    actual = ":unkernel-0.3.0-261211-8c60aa6",
+    visibility = ["PUBLIC"],
+)
+
+http_file(
+    name = "unkernel-up.wasm",
+    sha256 = "00c447f7a6ff672b773d002b7e917982f436cf188a5a858f680d78798e084b69",
+    urls = ["https://github.com/pithings/unkernel/releases/download/v0.3.0-261211-8c60aa6/unkernel-up.wasm"],
+    visibility = ["PUBLIC"],
+)

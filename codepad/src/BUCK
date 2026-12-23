@@ -1,0 +1,41 @@
+load("@toolchains//typescript:rules.bzl", "oxlint_lint", "typescript_library")
+
+oxlint_lint(
+    name = "lint",
+    srcs = glob(["*.ts"]),
+    categories = {"correctness": "error"},
+    env = {"browser": True},
+)
+
+typescript_library(
+    name = "program",
+    deps = [
+        "//codepad/src/proto:program-proto",
+        "//third-party/js/npm/@bufbuild/protobuf:protobuf",
+    ],
+    lib = ["esnext", "dom", "dom.iterable"],
+    main = "program.ts",
+)
+
+typescript_library(
+    name = "runtime",
+    deps = [
+        "//third-party/js/npm/unkernel:unkernel",
+        ":program",
+    ],
+    lib = ["esnext", "dom", "dom.iterable"],
+    main = "runtime.ts",
+)
+
+typescript_library(
+    name = "app",
+    deps = [
+        "//codepad/src/components:code-editor",
+        "//codepad/src/util:ansi",
+        ":program",
+        ":runtime",
+    ],
+    lib = ["esnext", "dom", "dom.iterable"],
+    main = "app.ts",
+    visibility = ["//codepad/..."],
+)

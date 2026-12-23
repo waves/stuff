@@ -1,0 +1,14 @@
+load("@toolchains//deno:npm.bzl", "npm_package")
+
+npm_package(
+    name = "highlights-0.7.0",
+    package = "@pierre/highlights",
+    sha256 = "ffae26ddda9866eb03305b7a04f7cb6f0095cf52383f625cfdd124114c47a7df",
+    version = "0.7.0",
+)
+
+alias(
+    name = "highlights",
+    actual = ":highlights-0.7.0",
+    visibility = ["PUBLIC"],
+)

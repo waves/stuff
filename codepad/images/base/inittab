@@ -1,0 +1,4 @@
+::sysinit:/usr/lib/kw/rc
+::sysinit:/usr/lib/codepad/mount-images
+::respawn:/usr/bin/kwbox tty serve
+::shutdown:/usr/lib/kw/shutdown

@@ -1,0 +1,122 @@
+{% set bucket = "https://runner-images-7353.t3.tigrisfiles.io/codepad" -%}
+<!doctype html>
+
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <title>codepad</title>
+  <link rel="icon" href="favicon.png">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src blob:; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' blob: {{ bucket }}/"
+  >
+  <link rel="preload" href="{{ asset('plex-mono.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: "IBM Plex Mono";
+      src: url("{{ asset('plex-mono.woff2') }}") format("woff2");
+      font-display: swap;
+    }
+  </style>
+  <style>{{ stylesheet | safe }}</style>
+  <script type="module" src="{{ asset('index.js') }}"></script>
+</head>
+
+<body>
+  <code-runner kernel="{{ asset('unkernel.wasm') }}" bucket="{{ bucket }}">
+    <header>
+      <h1>codepad</h1>
+      <select name="language" aria-label="Language" autocomplete="off"></select>
+      <button id="run" class="run" aria-description="Shift+Enter">Run<kbd aria-hidden="true">Shift &crarr;</kbd></button>
+      <button id="stop" class="stop" disabled>Stop</button>
+      <button data-dialog="menu" title="Menu"><span aria-hidden="true">&equiv;</span></button>
+      <output></output>
+      <progress aria-label="Download progress" hidden></progress>
+    </header>
+    <main>
+      <div class="column">
+        <details class="panel source">
+          <summary><h2>Header</h2></summary>
+          <code-editor name="header" label="Header"></code-editor>
+        </details>
+        <section class="panel source">
+          <h2>Code</h2>
+          <code-editor name="code" label="Code"></code-editor>
+        </section>
+        <details class="panel source">
+          <summary><h2>Footer</h2></summary>
+          <code-editor name="footer" label="Footer"></code-editor>
+        </details>
+      </div>
+      <div class="column">
+        <section class="panel feed">
+          <h2><label for="input">Input</label></h2>
+          <textarea id="input" name="input" aria-description="Press Escape, then Tab to leave" rows="4" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
+        </section>
+        <details class="panel feed">
+          <summary><h2>Arguments</h2></summary>
+          <div class="terminal">
+            <label id="command" for="options" class="command"></label>
+            <input id="options" name="options" aria-label="Interpreter options" placeholder="[options]" autocapitalize="off" autocomplete="off" spellcheck="false">
+            <label id="file" for="args"></label>
+            <input id="args" name="args" aria-label="Program arguments" placeholder="[arguments]" autocapitalize="off" autocomplete="off" spellcheck="false">
+          </div>
+        </details>
+        <section class="panel result">
+          <h2 id="output">Output</h2>
+          <pre id="stdout" role="region" aria-labelledby="output" tabindex="0"></pre>
+        </section>
+        <section class="panel debug">
+          <h2 id="debug">Debug</h2>
+          <pre id="stderr" role="region" aria-labelledby="debug" tabindex="0"></pre>
+        </section>
+      </div>
+    </main>
+    <dialog id="menu" aria-label="Menu" closedby="any">
+      <form id="settings" method="dialog">
+        <h1>Settings</h1>
+        <label>Memory
+          <select name="memory" autocomplete="off">
+            <option value="128">128 MiB</option>
+            <option value="256" selected>256 MiB</option>
+            <option value="512">512 MiB</option>
+            <option value="1024">1 GiB</option>
+          </select>
+        </label>
+        <label>Time limit
+          <select name="timeout" autocomplete="off">
+            <option value="10">10 seconds</option>
+            <option value="60" selected>1 minute</option>
+            <option value="600">10 minutes</option>
+          </select>
+        </label>
+        <label>Output limit
+          <select name="output" autocomplete="off">
+            <option value="128" selected>128 KiB</option>
+            <option value="1024">1 MiB</option>
+            <option value="4096">4 MiB</option>
+          </select>
+        </label>
+        <details>
+          <summary><h1>About</h1></summary>
+          <div class="about">
+            <p>Based on <a href="https://tio.run">Try It Online</a> by Dennis Mitchell.</p>
+            <p>Powered by <a href="https://github.com/pithings/unkernel">unkernel</a>, <a href="https://www.debian.org/">Debian Linux</a>, and <a href="https://github.com/googlecontainertools/distroless">Distroless</a>.</p>
+            <p>Built using <a href="https://www.npmjs.com/package/@pierre/diffs">@pierre/diffs</a> and <a href="https://www.npmjs.com/package/@pierre/highlights">@pierre/highlights</a>. Colors inspired by <a href="https://github.com/tonsky/sublime-scheme-alabaster">Alabaster</a> by Nikita Prokopov. Set in <a href="https://www.ibm.com/plex/">IBM Plex Mono</a> by IBM and Bold Monday.</p>
+            <p>&lt;3</p>
+            <p><small>LLM use disclaimer: Portions of this software were written and/or tested with Claude Code and Claude Opus 5.6. All mistakes are my own.</small></p>
+          </div>
+        </details>
+        <details>
+          <summary><h1>Included software</h1></summary>
+          <ul id="software"></ul>
+        </details>
+        <button>Close</button>
+      </form>
+    </dialog>
+  </code-runner>
+</body>
+</html>

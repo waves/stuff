@@ -1,0 +1,4 @@
+name = "TypeScript"
+version = "7.1"
+extends = "node"
+homepage = "https://www.typescriptlang.org/"

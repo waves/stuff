@@ -1,0 +1,34 @@
+load("@prelude//utils:glob_defs.bzl", "subdir_glob")
+load("@toolchains//deno:node.bzl", "node_package")
+load("@toolchains//deno:npm.bzl", "npm_package")
+
+node_package(
+    name = "a-sync-waterfall-stub",
+    srcs = subdir_glob([("stubs/a-sync-waterfall", "*.js")]),
+    package = "a-sync-waterfall",
+    package_json = "stubs/a-sync-waterfall/package.json",
+)
+
+node_package(
+    name = "asap-stub",
+    srcs = subdir_glob([("stubs/asap", "*.js")]),
+    package = "asap",
+    package_json = "stubs/asap/package.json",
+)
+
+npm_package(
+    name = "nunjucks-3.2.4",
+    deps = [
+        ":a-sync-waterfall-stub",
+        ":asap-stub",
+    ],
+    package = "nunjucks",
+    sha256 = "3c060c7bd5be36c3a2b0cdf01d6589253a5efb3c66e5e06257dd8b08acc2f16f",
+    version = "3.2.4",
+)
+
+alias(
+    name = "nunjucks",
+    actual = ":nunjucks-3.2.4",
+    visibility = ["PUBLIC"],
+)

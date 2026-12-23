@@ -1,0 +1,19 @@
+load("@toolchains//deno:node.bzl", "node_package")
+load("@toolchains//protobuf:defs.bzl", "protobuf_library")
+
+protobuf_library(
+    name = "program_pb",
+    srcs = ["program.proto"],
+    language = "es",
+)
+
+node_package(
+    name = "program-proto",
+    srcs = {
+        "program_pb.d.ts": ":program_pb[program_pb.d.ts]",
+        "program_pb.js": ":program_pb[program_pb.js]",
+    },
+    package = "codepad-proto",
+    type = "module",
+    visibility = ["//codepad/src/..."],
+)

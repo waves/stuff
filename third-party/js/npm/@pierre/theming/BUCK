@@ -1,0 +1,34 @@
+load("@prelude//utils:glob_defs.bzl", "subdir_glob")
+load("@toolchains//deno:node.bzl", "node_package")
+load("@toolchains//deno:npm.bzl", "npm_package")
+
+node_package(
+    name = "pierre-theme-stub",
+    srcs = subdir_glob([("stubs/@pierre/theme", "*.js")]),
+    package = "@pierre/theme",
+    package_json = "stubs/@pierre/theme/package.json",
+)
+
+node_package(
+    name = "shikijs-themes-stub",
+    srcs = subdir_glob([("stubs/@shikijs/themes", "*.js")]),
+    package = "@shikijs/themes",
+    package_json = "stubs/@shikijs/themes/package.json",
+)
+
+npm_package(
+    name = "theming-1.0.2",
+    deps = [
+        ":pierre-theme-stub",
+        ":shikijs-themes-stub",
+    ],
+    package = "@pierre/theming",
+    sha256 = "5cab28c9af7774d31a1dc4ca3eda2a66ee3203b50fb7e8db243aeedc69d19858",
+    version = "1.0.2",
+)
+
+alias(
+    name = "theming",
+    actual = ":theming-1.0.2",
+    visibility = ["PUBLIC"],
+)

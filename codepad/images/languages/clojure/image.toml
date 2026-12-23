@@ -1,0 +1,4 @@
+name = "Clojure"
+version = "1.12"
+extends = "openjdk"
+homepage = "https://clojure.org/"

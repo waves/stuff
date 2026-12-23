@@ -1,0 +1,43 @@
+/**
+ * Based on the Alabaster theme by Nikita Prokopov. Adds extra colors terminals
+ * and adjusts contrast for readability.
+ *
+ * https://github.com/tonsky/sublime-scheme-alabaster
+ */
+
+:root {
+  --code-background: var(--field);
+  --code-foreground: var(--text);
+  --code-line: light-dark(#f0f0f0, #1d2324);
+  --code-string: light-dark(#3a7a20, #95cb82);
+  --code-constant: light-dark(#7a3e9d, #cc8bc9);
+  --code-comment: light-dark(#aa3731, #dfdf8e);
+  --code-operator: light-dark(#696969, #7d989a);
+  --code-punctuation: var(--code-operator);
+  --code-cursor: light-dark(#007acc, #cd974b);
+  --code-selection: light-dark(#bfdbfe, #293334);
+  --code-terminal-ansi-black: light-dark(#000000, #7d989a);
+  --code-terminal-ansi-red: light-dark(#aa3731, #f0706a);
+  --code-terminal-ansi-green: light-dark(#3a7a20, #95cb82);
+  --code-terminal-ansi-yellow: light-dark(#8a6100, #cd974b);
+  --code-terminal-ansi-blue: light-dark(#325cc0, #71ade7);
+  --code-terminal-ansi-magenta: light-dark(#7a3e9d, #cc8bc9);
+  --code-terminal-ansi-cyan: light-dark(#00708f, #5fb3b3);
+  --code-terminal-ansi-white: light-dark(#696969, #cecece);
+  --code-terminal-ansi-bright-black: light-dark(#666666, #8fa3a5);
+  --code-terminal-ansi-bright-red: light-dark(#c42b22, #ff8f87);
+  --code-terminal-ansi-bright-green: light-dark(#2b7d0a, #b5e6a3);
+  --code-terminal-ansi-bright-yellow: light-dark(#966400, #e8c25a);
+  --code-terminal-ansi-bright-blue: light-dark(#1f62d6, #9cc9ff);
+  --code-terminal-ansi-bright-magenta: light-dark(#9333b8, #e8aee5);
+  --code-terminal-ansi-bright-cyan: light-dark(#007892, #8ad4d4);
+  --code-terminal-ansi-bright-white: light-dark(#4d4d4d, #ffffff);
+
+  --label-blue: light-dark(#dbf1ff, #16283a);
+  --label-green: light-dark(#e6f5c8, #1c2c1a);
+  --label-dark-green: light-dark(#dbecb6, #24391f);
+  --label-dark-green-muted: light-dark(#566638, #7caa6c);
+  --label-red: light-dark(#ffe0e0, #3b2021);
+  --label-magenta: light-dark(#f9e0ff, #30202f);
+  --label-yellow: light-dark(#fffabc, #2d2d17);
+}

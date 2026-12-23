@@ -1,0 +1,2 @@
+erofs-utils=1.8.6-1
+libdeflate0=1.23-2

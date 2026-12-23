@@ -1,0 +1,3 @@
+libatomic1=14.2.0-19
+libffi8=3.4.8-2
+libicu76=76.1-4

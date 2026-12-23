@@ -1,0 +1,8 @@
+name = "PowerShell"
+version = "7.7"
+homepage = "https://github.com/PowerShell/PowerShell"
+
+[[additional_software]]
+name = ".NET"
+version = "11.0"
+homepage = "https://dotnet.microsoft.com/"

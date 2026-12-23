@@ -1,0 +1,4 @@
+name = "Gleam"
+version = "1.19"
+extends = "erlang"
+homepage = "https://gleam.run/"

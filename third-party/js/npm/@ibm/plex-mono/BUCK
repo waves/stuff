@@ -1,0 +1,6 @@
+http_file(
+    name = "plex-mono.woff2",
+    sha256 = "ba204497f16b6d334cee9d1e963a831b73e3a56e1d6300a8489d18df7214b350",
+    urls = ["https://cdn.jsdelivr.net/npm/@ibm/plex-mono@2.5.0/fonts/complete/woff2/IBMPlexMono-Regular.woff2"],
+    visibility = ["PUBLIC"],
+)

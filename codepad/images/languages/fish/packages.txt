@@ -1,0 +1,4 @@
+fish-common=4.0.2-1
+fish=4.0.2-1
+libpcre2-32-0=10.46-1~deb13u3
+libpcre2-8-0=10.46-1~deb13u3

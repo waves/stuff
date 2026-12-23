@@ -1,0 +1,49 @@
+load("@toolchains//deno:rules.bzl", "deno_binary")
+load("@toolchains//typescript:rules.bzl", "typescript_bundle")
+load(":defs.bzl", "TARGETS", "nunjucks_template", "serve_files")
+
+typescript_bundle(
+    name = "assets",
+    alias = {"@pierre/highlights/themes/loader": "@pierre/theme"},
+    assets = {
+        "plex-mono.woff2": "//third-party/js/npm/@ibm/plex-mono:plex-mono.woff2",
+        "unkernel.wasm": "//third-party/js/npm/unkernel:unkernel-up.wasm",
+    },
+    entrypoints = {"index.js": "//codepad/src:app"},
+    hash_names = True,
+    minify = True,
+    platform = "browser",
+    splitting = True,
+    target = TARGETS,
+)
+
+nunjucks_template(
+    name = "index",
+    assets = ":assets",
+    src = "index.html.njk",
+    stylesheet = "//codepad/styles:main",
+)
+
+export_file(name = "404.html")
+
+export_file(name = "favicon.png")
+
+export_file(name = "robots.txt")
+
+serve_files(
+    name = "codepad",
+    assets = ":assets",
+    files = {
+        "404.html": ":404.html",
+        "favicon.png": ":favicon.png",
+        "index.html": ":index",
+        "robots.txt": ":robots.txt",
+    },
+    visibility = ["PUBLIC"],
+)
+
+deno_binary(
+    name = "serve",
+    main = "serve.ts",
+    permissions = ["net", "read"],
+)

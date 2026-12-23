@@ -1,0 +1,9 @@
+name = "Debian"
+version = "13"
+snapshot = "20261220T000000Z"
+homepage = "https://debian.org/"
+
+[[additional_software]]
+name = "BusyBox"
+version = "1.37"
+homepage = "https://busybox.net/"

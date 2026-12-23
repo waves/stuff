@@ -1,0 +1,8 @@
+coreutils=9.7-3
+libacl1=2.3.2-2+b1
+libattr1=1:2.5.2-3
+libcap2=1:2.75-10+deb13u1+b3
+libgmp10=2:6.3.0+dfsg-3
+libpcre2-8-0=10.46-1~deb13u3
+libselinux1=3.8.1-1
+libsystemd0=257.13-1~deb13u1

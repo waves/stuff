@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package codepad;
+
+message Program {
+  string language = 1;
+  string header = 2;
+  string code = 3;
+  string footer = 4;
+  string input = 5;
+  string options = 6;
+  string args = 7;
+}

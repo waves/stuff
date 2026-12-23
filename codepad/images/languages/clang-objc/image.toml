@@ -1,0 +1,9 @@
+name = "GNUstep"
+version = "1.32"
+extends = "clang"
+homepage = "https://gnustep.github.io/"
+
+[[additional_software]]
+name = "libobjc2"
+version = "2.3"
+homepage = "https://github.com/gnustep/libobjc2"

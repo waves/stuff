@@ -1,0 +1,4 @@
+name = "Elixir"
+version = "1.20"
+extends = "erlang"
+homepage = "https://elixir-lang.org/"

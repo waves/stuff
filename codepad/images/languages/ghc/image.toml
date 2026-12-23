@@ -1,0 +1,3 @@
+name = "GHC"
+version = "9.14"
+homepage = "https://www.haskell.org/ghc/"

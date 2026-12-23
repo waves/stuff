@@ -1,0 +1,16 @@
+load("@toolchains//typescript:rules.bzl", "oxlint_lint", "typescript_library")
+
+oxlint_lint(
+    name = "lint",
+    srcs = glob(["*.ts"]),
+    categories = {"correctness": "error"},
+    env = {"browser": True},
+)
+
+typescript_library(
+    name = "ansi",
+    deps = ["//third-party/js/npm/@pierre/highlights:highlights"],
+    lib = ["esnext", "dom"],
+    main = "ansi.ts",
+    visibility = ["//codepad/src/..."],
+)

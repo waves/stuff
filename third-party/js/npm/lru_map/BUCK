@@ -1,0 +1,14 @@
+load("@toolchains//deno:npm.bzl", "npm_package")
+
+npm_package(
+    name = "lru_map-0.4.1",
+    package = "lru_map",
+    sha256 = "bf3e2b6eece48712a6c1195e7d912327f6fb61117223e22004188f9457726c4e",
+    version = "0.4.1",
+)
+
+alias(
+    name = "lru_map",
+    actual = ":lru_map-0.4.1",
+    visibility = ["PUBLIC"],
+)

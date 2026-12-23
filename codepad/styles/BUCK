@@ -1,0 +1,12 @@
+load("@toolchains//css:rules.bzl", "css_bundle")
+load("//codepad:defs.bzl", "CSS_TARGETS")
+
+css_bundle(
+    name = "main",
+    srcs = ["alabaster.css"],
+    entrypoint = "main.css",
+    minify = True,
+    outfile = "styles.css",
+    targets = CSS_TARGETS,
+    visibility = ["//codepad/..."],
+)

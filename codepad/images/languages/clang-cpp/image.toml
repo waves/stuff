@@ -1,0 +1,4 @@
+name = "libstdc++"
+version = "14.2"
+extends = "clang"
+homepage = "https://gcc.gnu.org/onlinedocs/libstdc++/"

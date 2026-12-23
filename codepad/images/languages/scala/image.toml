@@ -1,0 +1,4 @@
+name = "Scala"
+version = "3.10"
+extends = "openjdk"
+homepage = "https://www.scala-lang.org/"

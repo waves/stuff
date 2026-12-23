@@ -1,0 +1,9 @@
+guile-3.0=3.0.10+really3.0.10-4
+guile-3.0-libs=3.0.10+really3.0.10-4
+libcrypt1=1:4.4.38-1
+libffi8=3.4.8-2
+libgc1=1:8.2.8-1
+libgmp10=2:6.3.0+dfsg-3
+libreadline8t64=8.2-6
+libtinfo6=6.5+20250216-2
+libunistring5=1.3-2

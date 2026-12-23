@@ -1,0 +1,53 @@
+load("@prelude//utils:glob_defs.bzl", "subdir_glob")
+load("@toolchains//deno:node.bzl", "node_package")
+load("@toolchains//deno:npm.bzl", "npm_package")
+
+node_package(
+    name = "pierre-patches-stub",
+    srcs = subdir_glob([("stubs/@pierre/patches", "*.js")]),
+    package = "@pierre/patches",
+    package_json = "stubs/@pierre/patches/package.json",
+)
+
+node_package(
+    name = "diff-stub",
+    srcs = subdir_glob([("stubs/diff", "*.js")]),
+    package = "diff",
+    package_json = "stubs/diff/package.json",
+)
+
+node_package(
+    name = "hast-util-to-html-stub",
+    srcs = subdir_glob([("stubs/hast-util-to-html", "*.js")]),
+    package = "hast-util-to-html",
+    package_json = "stubs/hast-util-to-html/package.json",
+)
+
+node_package(
+    name = "shiki-stub",
+    srcs = subdir_glob([("stubs/shiki", "*.js")]),
+    package = "shiki",
+    package_json = "stubs/shiki/package.json",
+)
+
+npm_package(
+    name = "diffs-1.7.3",
+    deps = [
+        "//third-party/js/npm/@pierre/highlights:highlights",
+        "//third-party/js/npm/@pierre/theming:theming",
+        "//third-party/js/npm/lru_map:lru_map",
+        ":pierre-patches-stub",
+        ":diff-stub",
+        ":hast-util-to-html-stub",
+        ":shiki-stub",
+    ],
+    package = "@pierre/diffs",
+    sha256 = "953eceaf1bd2c05cab1cd1e5260773afc93aa06426c85e1da9cfcd6abd1632c8",
+    version = "1.7.3",
+)
+
+alias(
+    name = "diffs",
+    actual = ":diffs-1.7.3",
+    visibility = ["PUBLIC"],
+)

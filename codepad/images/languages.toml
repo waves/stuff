@@ -1,0 +1,388 @@
+[[languages]]
+id = "arm64"
+name = "ARM Assembly (LLVM)"
+images = ["clang"]
+file = "main.s"
+command = ["clang"]
+run = ["./a.out"]
+code = '''
+.globl main
+main:
+  stp x29, x30, [sp, #-16]!
+  adr x0, message
+  bl puts
+  mov w0, #0
+  ldp x29, x30, [sp], #16
+  ret
+
+message:
+  .asciz "Hello from ARM Assembly"
+'''
+
+[[languages]]
+id = "ash"
+name = "ash (BusyBox)"
+images = []
+file = "main.sh"
+command = ["ash"]
+code = '''
+version=$(busybox | head -n 1 | cut -d " " -f 2)
+echo "Hello from ash, BusyBox $version"
+'''
+
+[[languages]]
+id = "bash"
+name = "Bash"
+images = ["coreutils", "bash"]
+file = "main.bash"
+command = ["bash"]
+code = '''
+echo "Hello from Bash $BASH_VERSION"
+'''
+
+[[languages]]
+id = "c"
+name = "C (LLVM)"
+images = ["clang"]
+file = "main.c"
+command = ["clang"]
+run = ["./a.out"]
+code = '''
+#include <stdio.h>
+
+int main(void) {
+  printf("Hello from C and Clang %d\n", __clang_major__);
+}
+'''
+
+[[languages]]
+id = "cpp"
+name = "C++ (LLVM)"
+images = ["clang", "clang-cpp"]
+file = "main.cpp"
+command = ["clang++"]
+run = ["./a.out"]
+code = '''
+#include <cstdio>
+
+int main() {
+  std::printf("Hello from C++ and Clang %d\n", __clang_major__);
+}
+'''
+
+[[languages]]
+id = "clojure"
+name = "Clojure"
+images = ["openjdk", "clojure"]
+file = "main.clj"
+command = ["clojure"]
+code = '''
+(println "Hello from Clojure" (clojure-version))
+'''
+
+[[languages]]
+id = "sbcl"
+name = "Common Lisp (SBCL)"
+images = ["sbcl"]
+file = "main.lisp"
+command = ["sbcl", "--script"]
+code = '''
+(format t "Hello from Common Lisp and SBCL ~a~%" (lisp-implementation-version))
+'''
+
+[[languages]]
+id = "elixir"
+name = "Elixir"
+images = ["erlang", "elixir"]
+file = "main.exs"
+command = ["elixir"]
+code = '''
+IO.puts("Hello from Elixir #{System.version()}")
+'''
+
+[[languages]]
+id = "erlang"
+name = "Erlang"
+images = ["erlang"]
+file = "main.erl"
+command = ["escript"]
+code = '''
+-module(main).
+-export([main/1]).
+
+main(_) ->
+    io:format("Hello from Erlang/OTP ~s~n", [erlang:system_info(otp_release)]).
+'''
+
+[[languages]]
+id = "fish"
+name = "Fish"
+images = ["coreutils", "fish"]
+file = "main.fish"
+command = ["fish"]
+code = '''
+echo "Hello from Fish $version"
+'''
+
+[[languages]]
+id = "gleam"
+name = "Gleam"
+images = ["erlang", "gleam"]
+file = "main.gleam"
+command = ["gleam", "run"]
+code = '''
+import gleam/erlang/charlist.{type Charlist}
+import gleam/io
+import gleam/string
+
+@external(erlang, "os", "cmd")
+fn shell(command: Charlist) -> Charlist
+
+pub fn main() {
+  let version = shell(charlist.from_string("gleam --version"))
+  io.print("Hello from " <> string.capitalise(charlist.to_string(version)))
+}
+'''
+
+[[languages]]
+id = "go"
+name = "Go"
+images = ["go"]
+memory = 512
+file = "main.go"
+command = ["go", "build"]
+run = ["./main"]
+code = '''
+package main
+
+import (
+	"fmt"
+	"runtime"
+)
+
+func main() {
+	fmt.Println("Hello from Go", runtime.Version())
+}
+'''
+
+[[languages]]
+id = "guile"
+name = "Guile"
+images = ["guile"]
+file = "main.scm"
+command = ["guile"]
+code = '''
+(display (string-append "Hello from Guile " (version)))
+(newline)
+'''
+
+[[languages]]
+id = "ghc"
+name = "Haskell (GHC)"
+images = ["clang", "ghc"]
+memory = 512
+file = "main.hs"
+command = ["ghc", "-v0"]
+run = ["env", "LANG=C.UTF-8", "./main"]
+code = '''
+import Data.Version (showVersion)
+import System.Info (fullCompilerVersion)
+
+main :: IO ()
+main = putStrLn ("Hello from GHC " ++ showVersion fullCompilerVersion)
+'''
+
+[[languages]]
+id = "java"
+name = "Java (OpenJDK)"
+images = ["openjdk"]
+file = "Main.java"
+command = ["java"]
+code = '''
+void main() {
+    IO.println("Hello from Java " + Runtime.version());
+}
+'''
+
+[[languages]]
+id = "node"
+name = "JavaScript (Node.js)"
+images = ["node"]
+file = "main.mjs"
+command = ["node"]
+code = '''
+console.log("Hello from Node.js", process.version);
+'''
+
+[[languages]]
+id = "quickjs"
+name = "JavaScript (QuickJS)"
+images = ["quickjs"]
+file = "main.mjs"
+command = ["qjs"]
+code = '''
+import * as std from "std";
+
+const version = std.popen("qjs --help", "r").getline().split(" ").pop();
+console.log("Hello from QuickJS", version);
+'''
+
+[[languages]]
+id = "kotlin"
+name = "Kotlin"
+images = ["openjdk", "kotlin"]
+file = "main.kt"
+command = ["kotlinc", "-d", "main.jar"]
+run = ["kotlin", "main.jar"]
+code = '''
+fun main() {
+    println("Hello from Kotlin ${KotlinVersion.CURRENT}")
+}
+'''
+
+[[languages]]
+id = "lua"
+name = "Lua"
+images = ["lua"]
+file = "main.lua"
+command = ["lua5.4"]
+code = '''
+print("Hello from " .. _VERSION)
+'''
+
+[[languages]]
+id = "objc"
+name = "Objective-C (LLVM, GNUstep)"
+images = ["clang", "clang-objc"]
+file = "main.m"
+command = ["clang"]
+run = ["./a.out"]
+code = '''
+#import <Foundation/Foundation.h>
+
+int main(void) {
+  @autoreleasepool {
+    NSString *name = @"Objective-C";
+    puts([[NSString stringWithFormat:@"Hello from %@ and Clang %d", name, __clang_major__] UTF8String]);
+  }
+}
+'''
+
+[[languages]]
+id = "perl"
+name = "Perl"
+images = ["perl"]
+file = "main.pl"
+command = ["perl"]
+code = '''
+use v5.40;
+
+say "Hello from Perl $^V";
+'''
+
+[[languages]]
+id = "powershell"
+name = "PowerShell"
+images = ["powershell"]
+file = "main.ps1"
+command = ["pwsh", "-NoProfile"]
+code = '''
+"Hello from PowerShell $($PSVersionTable.PSVersion)"
+'''
+
+[[languages]]
+id = "cpython3"
+name = "Python 3 (CPython)"
+images = ["cpython3"]
+file = "main.py"
+command = ["python3", "-u"]
+code = '''
+import sys
+
+print("Hello from Python", sys.version.split()[0])
+'''
+
+[[languages]]
+id = "racket"
+name = "Racket"
+images = ["racket"]
+file = "main.rkt"
+command = ["racket"]
+code = '''
+#lang racket
+
+(displayln (string-append "Hello from Racket " (version)))
+'''
+
+[[languages]]
+id = "raku"
+name = "Raku"
+images = ["raku"]
+file = "main.raku"
+command = ["raku"]
+code = '''
+say "Hello from Raku and Rakudo $*RAKU.compiler.version()";
+'''
+
+[[languages]]
+id = "scala"
+name = "Scala"
+images = ["openjdk", "scala"]
+file = "main.scala"
+command = ["scalac", "-d", "main.jar"]
+run = ["scala", "main.jar"]
+code = '''
+@main def main(): Unit =
+  println(s"Hello from Scala ${util.Properties.versionNumberString}")
+'''
+
+[[languages]]
+id = "chibi"
+name = "Scheme (Chibi-Scheme)"
+images = ["chibi"]
+file = "main.scm"
+command = ["chibi-scheme"]
+code = '''
+(import (scheme base) (scheme write))
+
+(display "Hello from ")
+(display (cadr (features)))
+(newline)
+'''
+
+[[languages]]
+id = "typescript"
+name = "TypeScript (Node.js)"
+images = ["node", "typescript"]
+file = "main.mts"
+command = ["tsc"]
+run = ["node", "main.mjs"]
+code = '''
+import { execSync } from "node:child_process";
+
+const version: string = execSync("tsc --version").toString();
+
+console.log("Hello from TypeScript", version.trim());
+'''
+
+[[languages]]
+id = "zig"
+name = "Zig"
+images = ["zig"]
+memory = 512
+file = "main.zig"
+command = ["zig", "build-exe", "-target", "aarch64-linux", "-fstrip"]
+run = ["./main"]
+code = '''
+const std = @import("std");
+const builtin = @import("builtin");
+
+pub fn main(init: std.process.Init) !void {
+    var buf: [1024]u8 = undefined;
+    var file_writer = std.Io.File.stdout().writerStreaming(init.io, &buf);
+    const stdout = &file_writer.interface;
+
+    try stdout.print("Hello from Zig {s}\n", .{builtin.zig_version_string});
+    try stdout.flush();
+}
+'''
