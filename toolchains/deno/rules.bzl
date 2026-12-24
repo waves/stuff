@@ -25,7 +25,6 @@ def _deno_binary_impl(ctx: AnalysisContext) -> list[Provider]:
     deno_toolchain = ctx.attrs._deno_toolchain[DenoToolchainInfo]
 
     cfg = {"lock": False}
-    hidden = []
     modules = {}
     packages = {}
 
@@ -41,19 +40,13 @@ def _deno_binary_impl(ctx: AnalysisContext) -> list[Provider]:
         for package in dep[NodePackageInfo].lib.traverse():
             packages[package.package] = package.contents
 
+    workspace = ctx.actions.declare_output("workspace", dir = True, has_content_based_path = True)
+    entries = []
     includes_srcs = list(ctx.attrs.srcs)
     if modules:
         modules = [modules[label] for label in sorted(modules)]
-        directory = ctx.actions.declare_output("modules", dir = True)
-        reflink_dir(
-            ctx.actions,
-            ctx.attrs._reflinker[RunInfo],
-            directory.as_output(),
-            [(module.transpiled, str(i)) for i, module in enumerate(modules)],
-            identifier = "modules",
-        )
-        hidden.append(directory)
-        includes_srcs.append(directory)
+        entries.extend([(module.transpiled, "modules/{}".format(i)) for i, module in enumerate(modules)])
+        includes_srcs.append(workspace.project("modules"))
         cfg["imports"] = _module_imports(modules, str(ctx.label.cell), ctx.label.package)
         cfg["scopes"] = {}
         for i, module in enumerate(modules):
@@ -64,25 +57,20 @@ def _deno_binary_impl(ctx: AnalysisContext) -> list[Provider]:
     if packages:
         # npm packages' real paths must be nested under the workspace root,
         # so we copy each package into a `node_modules/` dir beside deno.json.
-        node_modules = ctx.actions.declare_output("node_modules", dir = True)
-        reflink_dir(
-            ctx.actions,
-            ctx.attrs._reflinker[RunInfo],
-            node_modules.as_output(),
-            [(contents, name) for name, contents in sorted(packages.items())],
-            identifier = "node_modules",
-        )
+        entries.extend([(contents, "node_modules/" + name) for name, contents in sorted(packages.items())])
         cfg["nodeModulesDir"] = "manual"
 
         cfg["imports"] = cfg.get("imports", {}) | {name: "npm:" + name for name in packages}
 
-        hidden.append(node_modules)
-
-    deno_cfg = ctx.actions.write_json(
-        ctx.actions.declare_output("deno.json").as_output(),
-        cfg,
-        with_inputs = True,
+    entries.append((ctx.actions.write_json("deno.json", cfg, has_content_based_path = True), "deno.json"))
+    reflink_dir(
+        ctx.actions,
+        ctx.attrs._reflinker[RunInfo],
+        workspace.as_output(),
+        entries,
+        identifier = "workspace",
     )
+    deno_cfg = workspace.project("deno.json")
 
     permissions = cmd_args(ctx.attrs.permissions, format = "--allow-{}")
     unstable_features = cmd_args(ctx.attrs.unstable_features, format = "--unstable-{}")
@@ -91,7 +79,7 @@ def _deno_binary_impl(ctx: AnalysisContext) -> list[Provider]:
         format = "--include={}",
     )
 
-    output = ctx.actions.declare_output(ctx.label.name)
+    output = ctx.actions.declare_output(ctx.label.name, has_content_based_path = True)
 
     cmd = cmd_args(
         [
@@ -108,7 +96,7 @@ def _deno_binary_impl(ctx: AnalysisContext) -> list[Provider]:
             output.as_output(),
             ctx.attrs.main,
         ],
-        hidden = hidden,
+        hidden = [workspace],
     )
 
     ctx.actions.run(cmd, category = "deno_compile", identifier = ctx.label.name)
@@ -128,7 +116,7 @@ def _deno_binary_impl(ctx: AnalysisContext) -> list[Provider]:
                     cmd_args(["--check"] if not ctx.attrs.skip_check else []),
                     ctx.attrs.main,
                 ],
-                hidden = hidden + [ctx.attrs.srcs],
+                hidden = [workspace, ctx.attrs.srcs],
             ),
         ),
     ]

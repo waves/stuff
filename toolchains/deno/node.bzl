@@ -38,10 +38,10 @@ def _node_package_impl(ctx: AnalysisContext) -> list[Provider]:
             manifest["type"] = ctx.attrs.type
         if ctx.attrs.main != None:
             manifest["main"] = ctx.attrs.main.short_path
-        package_json = ctx.actions.write_json("package.json", manifest)
+        package_json = ctx.actions.write_json("package.json", manifest, has_content_based_path = True)
     srcs["package.json"] = package_json
 
-    contents = ctx.actions.declare_output(ctx.label.name, dir = True)
+    contents = ctx.actions.declare_output(ctx.label.name, dir = True, has_content_based_path = True)
     reflink_dir(
         ctx.actions,
         ctx.attrs._reflinker[RunInfo],
@@ -107,7 +107,7 @@ node_package = rule(
 )
 
 def _node_module_impl(ctx: AnalysisContext) -> list[Provider]:
-    node_modules = ctx.actions.declare_output("node_modules", dir = True)
+    node_modules = ctx.actions.declare_output("node_modules", dir = True, has_content_based_path = True)
     ctx.actions.symlinked_dir(
         node_modules.as_output(),
         {ctx.attrs.package: ctx.attrs.contents},

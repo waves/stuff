@@ -22,10 +22,11 @@ def _npm_package_impl(ctx: AnalysisContext) -> list[Provider]:
         ctx.attrs.version,
     )
 
-    archive = ctx.actions.declare_output("archive.tar.gz")
+    archive = ctx.actions.declare_output("archive.tar.gz", has_content_based_path = False)
     ctx.actions.download_file(
         archive.as_output(),
         url,
+        has_content_based_path = False,
         sha256 = ctx.attrs.sha256,
     )
 
@@ -35,6 +36,7 @@ def _npm_package_impl(ctx: AnalysisContext) -> list[Provider]:
         excludes = [],
         exec_deps = ctx.attrs._archive_exec_deps[HttpArchiveExecDeps],
         ext_type = "tar.gz",
+        has_content_based_path = True,
         output_name = ctx.label.name,
         prefer_local = True,
         strip_prefix = ctx.attrs.strip_prefix,
