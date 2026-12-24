@@ -4,62 +4,62 @@
   "name": "reindeer",
   "platforms": {
     "macos-aarch64": {
-      "size": 10242752,
+      "size": 12747456,
       "hash": "blake3",
-      "digest": "1eeeaea86d59691bc8757ac6e282338431f8632d00a92f7632baf75f2e620243",
+      "digest": "159ff662ae96ced9e89f23da45607f962ffb0df486540201a03a839e14b2748c",
       "format": "zst",
       "path": "reindeer-aarch64-apple-darwin",
       "providers": [
         {
-          "url": "https://github.com/facebookincubator/reindeer/releases/download/v2026.04.27.00/reindeer-aarch64-apple-darwin.zst"
+          "url": "https://github.com/facebookincubator/reindeer/releases/download/v2026.12.14.00/reindeer-aarch64-apple-darwin.zst"
         }
       ]
     },
     "linux-aarch64": {
-      "size": 12063956,
+      "size": 14660908,
       "hash": "blake3",
-      "digest": "5440f55b5076eb76211e8269eb4c717acfe9b34ddc962089bd286c3d6c25b209",
+      "digest": "c7504e79fb25957eb15abc11ed8d2604837096f4e1cf41bb0bed9306b71674df",
       "format": "zst",
       "path": "reindeer-aarch64-unknown-linux-musl",
       "providers": [
         {
-          "url": "https://github.com/facebookincubator/reindeer/releases/download/v2026.04.27.00/reindeer-aarch64-unknown-linux-musl.zst"
+          "url": "https://github.com/facebookincubator/reindeer/releases/download/v2026.12.14.00/reindeer-aarch64-unknown-linux-musl.zst"
         }
       ]
     },
     "macos-x86_64": {
-      "size": 10368859,
+      "size": 13000245,
       "hash": "blake3",
-      "digest": "9bfa61ef78664608f69ca4a52b82d5bc1d999c54e637b1da9ebfb2878d2849bb",
+      "digest": "e164aa76874e4fa63bceebb3157471fe4ee61e05e4f985180ad4a86883b5f982",
       "format": "zst",
       "path": "reindeer-x86_64-apple-darwin",
       "providers": [
         {
-          "url": "https://github.com/facebookincubator/reindeer/releases/download/v2026.04.27.00/reindeer-x86_64-apple-darwin.zst"
+          "url": "https://github.com/facebookincubator/reindeer/releases/download/v2026.12.14.00/reindeer-x86_64-apple-darwin.zst"
         }
       ]
     },
     "windows-x86_64": {
-      "size": 9423047,
+      "size": 12005097,
       "hash": "blake3",
-      "digest": "be723c9503de8059c0d8991f27bc70cbaffd52b17887e5b2a2e136b176c9114b",
+      "digest": "282601d027304add261e22ef025a68926acc0fb1a4eca99e7babf1da65866d15",
       "format": "zst",
       "path": "reindeer-x86_64-pc-windows-msvc.exe",
       "providers": [
         {
-          "url": "https://github.com/facebookincubator/reindeer/releases/download/v2026.04.27.00/reindeer-x86_64-pc-windows-msvc.exe.zst"
+          "url": "https://github.com/facebookincubator/reindeer/releases/download/v2026.12.14.00/reindeer-x86_64-pc-windows-msvc.exe.zst"
         }
       ]
     },
     "linux-x86_64": {
-      "size": 12181216,
+      "size": 14752495,
       "hash": "blake3",
-      "digest": "000f237c1e5acc0b15100edd0e57d432f4a9c07e9850d8a2180578182e646455",
+      "digest": "6a9120b38f3bb8c06ba2601997d0259d7fdb37d8abb9092a1d942dc52c296718",
       "format": "zst",
       "path": "reindeer-x86_64-unknown-linux-musl",
       "providers": [
         {
-          "url": "https://github.com/facebookincubator/reindeer/releases/download/v2026.04.27.00/reindeer-x86_64-unknown-linux-musl.zst"
+          "url": "https://github.com/facebookincubator/reindeer/releases/download/v2026.12.14.00/reindeer-x86_64-unknown-linux-musl.zst"
         }
       ]
     }
