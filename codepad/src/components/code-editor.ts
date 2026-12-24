@@ -67,6 +67,13 @@ export class CodeEditor extends HTMLElement {
     this.#file?.cleanUp();
   }
 
+  replace(value: string) {
+    if (value !== this.value) {
+      this.value = value;
+      this.show(this.#language);
+    }
+  }
+
   show(language: string) {
     this.#language = language;
     this.#file?.cleanUp();

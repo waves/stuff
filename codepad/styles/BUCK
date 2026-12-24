@@ -5,7 +5,10 @@ css_bundle(
     name = "main",
     srcs = ["alabaster.css"],
     entrypoint = "main.css",
-    minify = True,
+    minify = select({
+        "//config/build:build_mode[debug]": False,
+        "//config/build:build_mode[release]": True,
+    }),
     outfile = "styles.css",
     targets = CSS_TARGETS,
     visibility = ["//codepad/..."],

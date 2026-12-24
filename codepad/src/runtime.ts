@@ -8,7 +8,7 @@ import {
   loadKernelModule,
 } from "unkernel/web";
 
-import type { Program } from ":program";
+import { joinSource, type Program } from ":program";
 
 export type Software = Readonly<{
   name: string;
@@ -178,8 +178,11 @@ export async function evaluate(
   );
 
   try {
-    const code = [program.header, program.code, program.footer];
-    await writeFile(vm, file, code.filter(Boolean).join("\n"));
+    await writeFile(
+      vm,
+      file,
+      joinSource([program.header, program.code, program.footer]),
+    );
 
     let remaining = evaluation.outputKiB * 1024;
     const execute = async ([command, ...args]: string[], input: string) => {

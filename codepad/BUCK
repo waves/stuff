@@ -11,7 +11,10 @@ typescript_bundle(
     },
     entrypoints = {"index.js": "//codepad/src:app"},
     hash_names = True,
-    minify = True,
+    minify = select({
+        "//config/build:build_mode[debug]": False,
+        "//config/build:build_mode[release]": True,
+    }),
     platform = "browser",
     splitting = True,
     target = TARGETS,
@@ -20,6 +23,12 @@ typescript_bundle(
 nunjucks_template(
     name = "index",
     assets = ":assets",
+    context = {
+        "bucket": select({
+            "//config/build:build_mode[debug]": "http://localhost:8001",
+            "//config/build:build_mode[release]": "https://runner-images-7353.t3.tigrisfiles.io/codepad",
+        }),
+    },
     src = "index.html.njk",
     stylesheet = "//codepad/styles:main",
 )
@@ -39,6 +48,19 @@ serve_files(
         "index.html": ":index",
         "robots.txt": ":robots.txt",
     },
+)
+
+alias(
+    name = "preview",
+    actual = ":codepad",
+    modifiers = ["//config/build:build_mode[debug]"],
+    visibility = ["PUBLIC"],
+)
+
+alias(
+    name = "release",
+    actual = ":codepad",
+    modifiers = ["//config/build:build_mode[release]"],
     visibility = ["PUBLIC"],
 )
 

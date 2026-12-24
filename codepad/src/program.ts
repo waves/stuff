@@ -1,9 +1,14 @@
 import { create, fromBinary, toBinary } from "@bufbuild/protobuf";
 import { base64Decode, base64Encode } from "@bufbuild/protobuf/wire";
-import { type Program, ProgramSchema } from "codepad-proto/program_pb.js";
+import {
+  EditorMode,
+  type Program,
+  ProgramSchema,
+} from "codepad-proto/program_pb.js";
 
 import type { MessageInitShape } from "@bufbuild/protobuf";
 
+export { EditorMode };
 export type { Program };
 
 async function pipe(
@@ -16,7 +21,13 @@ async function pipe(
   );
 }
 
-export function createProgram(fields: Record<string, string>): Program {
+export function joinSource(parts: readonly string[]): string {
+  return parts.filter(Boolean).join("\n");
+}
+
+export function createProgram(
+  fields: Record<string, string | EditorMode>,
+): Program {
   return create(
     ProgramSchema,
     fields as MessageInitShape<typeof ProgramSchema>,

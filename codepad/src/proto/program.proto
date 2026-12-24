@@ -2,6 +2,11 @@ syntax = "proto3";
 
 package codepad;
 
+enum EditorMode {
+  EDITOR_MODE_SCRIPTING = 0;
+  EDITOR_MODE_GOLF = 1;
+}
+
 message Program {
   string language = 1;
   string header = 2;
@@ -10,4 +15,5 @@ message Program {
   string input = 5;
   string options = 6;
   string args = 7;
+  EditorMode editor_mode = 8;
 }

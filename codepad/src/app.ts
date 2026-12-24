@@ -1,7 +1,13 @@
 import "//codepad/src/components:code-editor";
 import { AnsiWriter } from "//codepad/src/util:ansi";
 
-import { createProgram, decodeProgram, encodeProgram } from ":program";
+import {
+  createProgram,
+  decodeProgram,
+  EditorMode,
+  encodeProgram,
+  joinSource,
+} from ":program";
 import { evaluate, loadLanguages } from ":runtime";
 
 import type { CodeEditor } from "//codepad/src/components:code-editor";
@@ -28,6 +34,18 @@ const saved: Record<string, string> = {
   ...program,
 };
 
+const byteFormat = new Intl.NumberFormat("en-US", {
+  style: "unit",
+  unit: "byte",
+  unitDisplay: "long",
+});
+
+function describeBytes(code: string): string {
+  const trimmed = code.replace(/\n$/, "");
+  const size = byteFormat.format(new TextEncoder().encode(trimmed).length);
+  return trimmed === code ? size : `${size} + newline`;
+}
+
 function swap(from: HTMLButtonElement, to: HTMLButtonElement) {
   to.disabled = false;
   if (document.activeElement === from) {
@@ -50,6 +68,7 @@ class CodeRunner extends HTMLElement {
   #edited = false;
   #tabMovesFocus = false;
   #saveTimer = 0;
+  #split = { merged: "", parts: ["", "", ""] };
 
   readonly #kernelURL = this.getAttribute("kernel") ?? "";
   readonly #select = this.querySelector("[name=language]") as HTMLSelectElement;
@@ -59,6 +78,9 @@ class CodeRunner extends HTMLElement {
   readonly #progress = this.querySelector("progress") as HTMLProgressElement;
   readonly #editors = this.querySelectorAll<CodeEditor>("code-editor");
   readonly #code = this.querySelector("[name=code]") as CodeEditor;
+  readonly #mode = this.querySelector("#mode") as HTMLSelectElement;
+  readonly #golfPanels = this.querySelectorAll<HTMLElement>("details.source");
+  readonly #bytes = this.querySelector("#bytes") as HTMLElement;
   readonly #input = this.querySelector("#input") as HTMLTextAreaElement;
   readonly #command = this.querySelector("#command") as HTMLElement;
   readonly #file = this.querySelector("#file") as HTMLElement;
@@ -90,7 +112,16 @@ class CodeRunner extends HTMLElement {
     this.#select.selectedIndex = Math.max(this.#select.selectedIndex, 0);
     this.#language = languages[this.#select.selectedIndex];
     this.#code.value = saved.code ?? this.#language.code;
+    if (
+      program &&
+      (program.editorMode === EditorMode.GOLF ||
+        program.header ||
+        program.footer)
+    ) {
+      this.#mode.value = EditorMode[EditorMode.GOLF];
+    }
     this.#showLanguage();
+    this.#showGolf();
 
     for (const button of this.querySelectorAll<HTMLElement>("[data-dialog]")) {
       const dialog = this.querySelector(
@@ -103,7 +134,10 @@ class CodeRunner extends HTMLElement {
 
     this.addEventListener("input", ({ target }) => {
       const { name, value } = target as HTMLSelectElement;
-      if (this.#settingsForm.contains(target as Node)) {
+      if (
+        target !== this.#mode &&
+        this.#settingsForm.contains(target as Node)
+      ) {
         localStorage[name] = value;
         return;
       }
@@ -112,9 +146,12 @@ class CodeRunner extends HTMLElement {
           this.#reset();
         }
         this.#showLanguage();
+      } else if (target === this.#mode) {
+        this.#convertSource();
       } else {
         this.#edited = true;
       }
+      this.#showGolf();
       clearTimeout(this.#saveTimer);
       this.#saveTimer = setTimeout(() => this.#save(), 250);
     });
@@ -135,6 +172,39 @@ class CodeRunner extends HTMLElement {
       field.value = "";
     }
     this.#code.value = this.#language.code;
+  }
+
+  get #editorMode() {
+    return EditorMode[this.#mode.value as keyof typeof EditorMode];
+  }
+
+  get #isGolf() {
+    return this.#editorMode === EditorMode.GOLF;
+  }
+
+  #convertSource() {
+    const parts = Array.from(this.#editors, ({ value }) => value);
+    if (!this.#isGolf) {
+      this.#split = { merged: joinSource(parts), parts };
+      this.#replaceSource(["", this.#split.merged, ""]);
+    } else if (this.#code.value === this.#split.merged) {
+      this.#replaceSource(this.#split.parts);
+    }
+  }
+
+  #replaceSource(parts: readonly string[]) {
+    for (const [index, editor] of this.#editors.entries()) {
+      editor.replace(parts[index]);
+    }
+  }
+
+  #showGolf() {
+    const golf = this.#isGolf;
+    for (const panel of this.#golfPanels) {
+      panel.hidden = !golf;
+    }
+    this.#bytes.hidden = !golf;
+    this.#bytes.textContent = describeBytes(this.#code.value);
   }
 
   #showLanguage() {
@@ -162,11 +232,12 @@ class CodeRunner extends HTMLElement {
 
   #program() {
     const fields = this.querySelectorAll<HTMLInputElement>("[name]");
-    return createProgram(
-      Object.fromEntries(
+    return createProgram({
+      ...Object.fromEntries(
         Array.from(fields, ({ name, value }) => [name, value]),
       ),
-    );
+      editorMode: this.#editorMode,
+    });
   }
 
   async #save() {

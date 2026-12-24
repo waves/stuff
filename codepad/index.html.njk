@@ -1,4 +1,3 @@
-{% set bucket = "https://runner-images-7353.t3.tigrisfiles.io/codepad" -%}
 <!doctype html>
 
 <html lang="en-US">
@@ -43,7 +42,10 @@
           <code-editor name="header" label="Header"></code-editor>
         </details>
         <section class="panel source">
-          <h2>Code</h2>
+          <div class="title">
+            <h2>Code</h2>
+            <span id="bytes" hidden></span>
+          </div>
           <code-editor name="code" label="Code"></code-editor>
         </section>
         <details class="panel source">
@@ -78,6 +80,14 @@
     <dialog id="menu" aria-label="Menu" closedby="any">
       <form id="settings" method="dialog">
         <h1>Settings</h1>
+        <label>
+          Editor mode
+          <select id="mode" autocomplete="off">
+            <option value="SCRIPTING" selected>Scripting</option>
+            <option value="GOLF">Golf</option>
+          </select>
+        </label>
+        <hr>
         <label>Memory
           <select name="memory" autocomplete="off">
             <option value="128">128 MiB</option>
@@ -104,7 +114,7 @@
           <summary><h1>About</h1></summary>
           <div class="about">
             <p>Based on <a href="https://tio.run">Try It Online</a> by Dennis Mitchell.</p>
-            <p>Powered by <a href="https://github.com/pithings/unkernel">unkernel</a>, <a href="https://www.debian.org/">Debian Linux</a>, and <a href="https://github.com/googlecontainertools/distroless">Distroless</a>.</p>
+            <p>Powered by <a href="https://github.com/pithings/unkernel">unkernel</a> and <a href="https://www.debian.org/">Debian Linux</a>.</p>
             <p>Built using <a href="https://www.npmjs.com/package/@pierre/diffs">@pierre/diffs</a> and <a href="https://www.npmjs.com/package/@pierre/highlights">@pierre/highlights</a>. Colors inspired by <a href="https://github.com/tonsky/sublime-scheme-alabaster">Alabaster</a> by Nikita Prokopov. Set in <a href="https://www.ibm.com/plex/">IBM Plex Mono</a> by IBM and Bold Monday.</p>
             <p>&lt;3</p>
             <p><small>LLM use disclaimer: Portions of this software were written and/or tested with Claude Code and Claude Opus 5.6. All mistakes are my own.</small></p>
