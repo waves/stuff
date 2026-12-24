@@ -25,6 +25,7 @@ npm_package(
     ],
     package = "@bytecodealliance/jco-transpile",
     sha256 = "9d3992462dedd79a0ecfe65889b9d1be9ef7df0c9ebda8440b83a8c843a28f3f",
+    size_bytes = 4032395,
     version = "0.3.6",
 )
 

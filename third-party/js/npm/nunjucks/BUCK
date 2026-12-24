@@ -24,6 +24,7 @@ npm_package(
     ],
     package = "nunjucks",
     sha256 = "3c060c7bd5be36c3a2b0cdf01d6589253a5efb3c66e5e06257dd8b08acc2f16f",
+    size_bytes = 467748,
     version = "3.2.4",
 )
 

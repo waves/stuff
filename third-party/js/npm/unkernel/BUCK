@@ -4,6 +4,7 @@ npm_package(
     name = "unkernel-0.3.0-261211-8c60aa6",
     package = "unkernel",
     sha256 = "8171889657a74a951d824f1bc9ab8b0347b3f124aa313a3cf4f6acd64ec75a74",
+    size_bytes = 6588404,
     version = "0.3.0-261211-8c60aa6",
 )
 

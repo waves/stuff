@@ -4,6 +4,7 @@ npm_package(
     name = "binding-darwin-arm64-1.1.5",
     package = "@rolldown/binding-darwin-arm64",
     sha256 = "483f67609297a9f4c45a4447542728bc0b69dec18cf4da0252ecaabf70affb75",
+    size_bytes = 7067543,
     version = "1.1.5",
 )
 
@@ -11,6 +12,7 @@ npm_package(
     name = "binding-linux-x64-gnu-1.1.5",
     package = "@rolldown/binding-linux-x64-gnu",
     sha256 = "f9810c10a3bdd9e962c43c42234c8b661e389fdc75febeec19da0c68928be913",
+    size_bytes = 7790863,
     version = "1.1.5",
 )
 
@@ -22,6 +24,7 @@ npm_package(
     }),
     package = "rolldown",
     sha256 = "1c5ed26d1c8d29fb9b35050679c411f3eaf8357e857873003a691df1e66dfdc9",
+    size_bytes = 179825,
     version = "1.1.5",
 )
 

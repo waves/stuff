@@ -4,6 +4,7 @@ npm_package(
     name = "protobuf-2.12.1",
     package = "@bufbuild/protobuf",
     sha256 = "57edfcc03900783c0d348de3b874ef4819a3b386280105875c3bb3efb6a2856e",
+    size_bytes = 200861,
     version = "2.12.1",
 )
 

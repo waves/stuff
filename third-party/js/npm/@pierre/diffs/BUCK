@@ -43,6 +43,7 @@ npm_package(
     ],
     package = "@pierre/diffs",
     sha256 = "953eceaf1bd2c05cab1cd1e5260773afc93aa06426c85e1da9cfcd6abd1632c8",
+    size_bytes = 3089081,
     version = "1.7.3",
 )
 

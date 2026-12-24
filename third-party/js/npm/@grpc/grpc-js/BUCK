@@ -8,6 +8,7 @@ npm_package(
     ],
     package = "@grpc/grpc-js",
     sha256 = "f628897b6f550d0309b76c0ae2d33470d5b9ac840d71f9da3c10e54b9d6ee086",
+    size_bytes = 436456,
     version = "1.14.4",
 )
 

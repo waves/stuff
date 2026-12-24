@@ -4,6 +4,7 @@ npm_package(
     name = "tinypool-2.1.0",
     package = "tinypool",
     sha256 = "5ce4583f6f99368b0b57e25233c9aaa870194abeaf6a406713889ecff37bb41e",
+    size_bytes = 14170,
     version = "2.1.0",
 )
 

@@ -22,12 +22,15 @@ def _npm_package_impl(ctx: AnalysisContext) -> list[Provider]:
         ctx.attrs.version,
     )
 
-    archive = ctx.actions.declare_output("archive.tar.gz", has_content_based_path = False)
+    # npm omits Content-Length, so content-based downloads need size_bytes
+    has_content_based_path = ctx.attrs.sha256 != None and ctx.attrs.size_bytes != None
+    archive = ctx.actions.declare_output("archive.tar.gz", has_content_based_path = has_content_based_path)
     ctx.actions.download_file(
         archive.as_output(),
         url,
-        has_content_based_path = False,
+        has_content_based_path = has_content_based_path,
         sha256 = ctx.attrs.sha256,
+        size_bytes = ctx.attrs.size_bytes,
     )
 
     output, _ = unarchive(
@@ -71,6 +74,11 @@ npm_package = rule(
             attrs.string(),
             default = None,
             doc = "The SHA-256 hash of the downloaded archive.",
+        ),
+        "size_bytes": attrs.option(
+            attrs.int(),
+            default = None,
+            doc = "The size of the downloaded archive in bytes.",
         ),
         "strip_prefix": attrs.string(
             default = "package",

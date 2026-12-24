@@ -5,6 +5,7 @@ npm_package(
     deps = ["//third-party/js/npm/ms:ms"],
     package = "debug",
     sha256 = "89c1ac9c946ee8905a875837114528e97eeae35e03be3190584b2216af43e4a7",
+    size_bytes = 13449,
     version = "4.4.3",
 )
 

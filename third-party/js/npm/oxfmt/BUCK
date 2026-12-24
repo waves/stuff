@@ -4,6 +4,7 @@ npm_package(
     name = "binding-darwin-arm64-0.60.0",
     package = "@oxfmt/binding-darwin-arm64",
     sha256 = "0cdf925df400724e6af87e1259e61a634c90d0ddd99f278f445e14586b372c78",
+    size_bytes = 3107545,
     version = "0.60.0",
 )
 
@@ -11,6 +12,7 @@ npm_package(
     name = "binding-linux-x64-gnu-0.60.0",
     package = "@oxfmt/binding-linux-x64-gnu",
     sha256 = "accccfb3eefb84fb7ff4dce0963a2a0ca9ea33ecb3a80c7eeb5661407b2fb829",
+    size_bytes = 3642162,
     version = "0.60.0",
 )
 
@@ -22,6 +24,7 @@ npm_package(
     }),
     package = "oxfmt",
     sha256 = "b4926144444c6282fdad21f8a9dc8d8d183c863f104a4a35e82c5867187ecf9c",
+    size_bytes = 2145015,
     version = "0.60.0",
 )
 

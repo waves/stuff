@@ -24,6 +24,7 @@ npm_package(
     ],
     package = "@pierre/theming",
     sha256 = "5cab28c9af7774d31a1dc4ca3eda2a66ee3203b50fb7e8db243aeedc69d19858",
+    size_bytes = 50968,
     version = "1.0.2",
 )
 

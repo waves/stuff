@@ -4,6 +4,7 @@ npm_package(
     name = "pluginutils-1.0.1",
     package = "@rolldown/pluginutils",
     sha256 = "13fcb3423d37f95a8e861c172e4b62fd24f22412be4e942087367242476e3400",
+    size_bytes = 6681,
     version = "1.0.1",
 )
 

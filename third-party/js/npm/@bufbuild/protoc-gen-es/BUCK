@@ -8,6 +8,7 @@ npm_package(
     ],
     package = "@bufbuild/protoc-gen-es",
     sha256 = "7293123cad26d63e309eac04a70c5d5f61ef3a66c4e2c6fa5a3c6a76ea3b4a85",
+    size_bytes = 10739,
     version = "2.12.1",
 )
 
