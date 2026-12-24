@@ -1,0 +1,9 @@
+constraint(
+    name = "build_mode",
+    default = "debug",
+    values = [
+        "debug",
+        "release",
+    ],
+    visibility = ["PUBLIC"],
+)
