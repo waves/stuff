@@ -1,5 +1,5 @@
 This directory contains modified bits of the prelude for building with the OSS
-verson of Buck2. Based on revision `19125a663111fdd5e3d2f527239504257ef2cd47`.
+verson of Buck2. Based on revision `98bd2198bebe08ba77393f7a2a8e55d1aee7aee4`.
 
 ### Local Modifications
 

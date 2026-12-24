@@ -39,6 +39,26 @@ python_library(
 )
 
 python_library(
+    name = "check_adhoc_signature_lib",
+    srcs = ["check_adhoc_signature.py"],
+# BEGIN CHANGES
+    base_module = "apple.tools.code_signing",
+# END CHANGES
+    typing = True,
+    visibility = ["PUBLIC"],
+)
+
+python_library(
+    name = "serialization",
+    srcs = ["serialization.py"],
+# BEGIN CHANGES
+    base_module = "apple.tools.code_signing",
+# END CHANGES
+    typing = True,
+    visibility = ["PUBLIC"],
+)
+
+python_library(
     name = "lib",
     srcs = glob(
         [
@@ -48,6 +68,8 @@ python_library(
             "*_test.py",
             "main.py",
             "apple_platform.py",
+            "check_adhoc_signature.py",
+            "serialization.py",
         ],
     ),
 # BEGIN CHANGES
@@ -61,6 +83,8 @@ python_library(
         # @oss-disable[end= ]: "prelude//apple/tools/meta_only:codesign_diagnostics_text_lib",
         # @oss-disable[end= ]: "prelude//apple/tools/meta_only/entitlements_mismatch:check_entitlements_lib",
         ":apple_platform_lib",
+        ":check_adhoc_signature_lib",
+        ":serialization",
     ],
 )
 

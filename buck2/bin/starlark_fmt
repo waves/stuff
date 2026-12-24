@@ -4,86 +4,86 @@
   "name": "starlark_fmt",
   "platforms": {
     "macos-aarch64": {
-      "size": 2267701,
+      "size": 1936621,
       "hash": "blake3",
-      "digest": "54df0ec77524339a0f45900bb24594acc7f1c10012702c3b4fa388b4607b3580",
+      "digest": "08ac3220b74fecd07fabbfa54ccdcf4a47d968be6039c5df187150c044f606a8",
       "format": "zst",
       "path": "starlark_fmt-aarch64-apple-darwin",
       "providers": [
         {
-          "url": "https://github.com/facebook/buck2/releases/download/2026-09-15/starlark_fmt-aarch64-apple-darwin.zst"
+          "url": "https://github.com/meta/buck2/releases/download/2026-12-15/starlark_fmt-aarch64-apple-darwin.zst"
         }
       ]
     },
     "windows-aarch64": {
-      "size": 2089351,
+      "size": 1773393,
       "hash": "blake3",
-      "digest": "f120501578bcd6bf33b2f0f5d011b09bce3d7af21f24823076d9094c9010212f",
+      "digest": "34d0022f2ac31cc7382047c82270eb7ccaed4f7cf28f35bd2af008331b589eb2",
       "format": "zst",
       "path": "starlark_fmt-aarch64-pc-windows-msvc.exe",
       "providers": [
         {
-          "url": "https://github.com/facebook/buck2/releases/download/2026-09-15/starlark_fmt-aarch64-pc-windows-msvc.exe.zst"
+          "url": "https://github.com/meta/buck2/releases/download/2026-12-15/starlark_fmt-aarch64-pc-windows-msvc.exe.zst"
         }
       ]
     },
     "linux-aarch64": {
-      "size": 2493998,
+      "size": 2108986,
       "hash": "blake3",
-      "digest": "7970c5cebea63e37d65fa109bceffe843c7e3f711f2d976365269efe62cba248",
+      "digest": "1b4a4bbb1647fc369384379894c9599503a7abe2c9c6898c844a0c213d68409d",
       "format": "zst",
       "path": "starlark_fmt-aarch64-unknown-linux-musl",
       "providers": [
         {
-          "url": "https://github.com/facebook/buck2/releases/download/2026-09-15/starlark_fmt-aarch64-unknown-linux-musl.zst"
+          "url": "https://github.com/meta/buck2/releases/download/2026-12-15/starlark_fmt-aarch64-unknown-linux-musl.zst"
         }
       ]
     },
     "linux-riscv64": {
-      "size": 2520948,
+      "size": 2548302,
       "hash": "blake3",
-      "digest": "7ebdf369f48d251999a160f7e9e7aa3c3fc9df331587231312557d96dd83d1b1",
+      "digest": "6c84c79835fc5186cad3c1fce260c92ff179e2d442d139008653e531f1daef73",
       "format": "zst",
       "path": "starlark_fmt-riscv64gc-unknown-linux-gnu",
       "providers": [
         {
-          "url": "https://github.com/facebook/buck2/releases/download/2026-09-15/starlark_fmt-riscv64gc-unknown-linux-gnu.zst"
+          "url": "https://github.com/meta/buck2/releases/download/2026-12-15/starlark_fmt-riscv64gc-unknown-linux-gnu.zst"
         }
       ]
     },
     "macos-x86_64": {
-      "size": 2407509,
+      "size": 2056910,
       "hash": "blake3",
-      "digest": "0bfbfd78e2c3e7dc6758b7c31377be5485b853b698a617715557dc23f30af622",
+      "digest": "038d1615d39a4e0916736dafef396ce2028903f112e22ddead463cee4f0180ea",
       "format": "zst",
       "path": "starlark_fmt-x86_64-apple-darwin",
       "providers": [
         {
-          "url": "https://github.com/facebook/buck2/releases/download/2026-09-15/starlark_fmt-x86_64-apple-darwin.zst"
+          "url": "https://github.com/meta/buck2/releases/download/2026-12-15/starlark_fmt-x86_64-apple-darwin.zst"
         }
       ]
     },
     "windows-x86_64": {
-      "size": 2167581,
+      "size": 1851741,
       "hash": "blake3",
-      "digest": "ff49553942e9a9f14965e1cfca3092dc990faf7752e2b030bf48c1fd802040eb",
+      "digest": "18fb46ca7df17c1aaf06727fc305c822a21984e3f9c9ed000946cf7cdaaa54bb",
       "format": "zst",
       "path": "starlark_fmt-x86_64-pc-windows-msvc.exe",
       "providers": [
         {
-          "url": "https://github.com/facebook/buck2/releases/download/2026-09-15/starlark_fmt-x86_64-pc-windows-msvc.exe.zst"
+          "url": "https://github.com/meta/buck2/releases/download/2026-12-15/starlark_fmt-x86_64-pc-windows-msvc.exe.zst"
         }
       ]
     },
     "linux-x86_64": {
-      "size": 2605129,
+      "size": 2228074,
       "hash": "blake3",
-      "digest": "30cd94cadf719cc31d607203d616c4a987368d3578595dd1f1311eaeb6b7be7f",
+      "digest": "de96c21bf211d4104377a8ae0f0b21eabd6ff3f2456e6ab95802df1f9b681ffe",
       "format": "zst",
       "path": "starlark_fmt-x86_64-unknown-linux-musl",
       "providers": [
         {
-          "url": "https://github.com/facebook/buck2/releases/download/2026-09-15/starlark_fmt-x86_64-unknown-linux-musl.zst"
+          "url": "https://github.com/meta/buck2/releases/download/2026-12-15/starlark_fmt-x86_64-unknown-linux-musl.zst"
         }
       ]
     }

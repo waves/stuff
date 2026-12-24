@@ -22,7 +22,6 @@ load(
     "LibOutputStyle",
     "LinkInfo",
     "LinkInfos",
-    "LinkStyle",
     "LinkedObject",
     "SharedLibLinkable",
     "create_merged_link_info",
@@ -34,6 +33,7 @@ load(
     "create_linkable_node",
 )
 load("@prelude//linking:shared_libraries.bzl", "create_shared_libraries", "merge_shared_libraries")
+load("@prelude//linking:types.bzl", "LinkStyle")
 load("@prelude//utils:expect.bzl", "expects")
 load("@prelude//utils:graph_utils.bzl", "post_order_traversal")
 

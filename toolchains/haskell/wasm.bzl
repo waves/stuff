@@ -1,7 +1,5 @@
-load("@prelude//:rules_impl.bzl", "categorized_extra_attributes")
 load("@prelude//cxx:cxx_toolchain_types.bzl", "CxxToolchainInfo")
-load("@prelude//decls:haskell_rules.bzl", "haskell_rules")
-load("@prelude//haskell:haskell.bzl", "haskell_binary_impl")
+load("@prelude//haskell:haskell.bzl", "haskell_binary_impl", haskell_binary_spec = "haskell_binary")
 load("//deno:defs.bzl", "DenoToolchainInfo")
 load("//deno:node.bzl", "NodePackage", "NodePackageInfo", "NodePackageTSet")
 load("//wasm:wasm_transition.bzl", "wasm_transition")
@@ -114,8 +112,7 @@ haskell_ghc_wasm_distr = rule(
 haskell_wasm_binary = rule(
     impl = haskell_binary_impl,
     attrs = (
-        haskell_rules.haskell_binary.attrs
-        | categorized_extra_attributes["haskell"]["haskell_binary"]
+        haskell_binary_spec.attrs
         | {
             "link_style": attrs.string(default = "static"),
             "_cxx_toolchain": attrs.toolchain_dep(

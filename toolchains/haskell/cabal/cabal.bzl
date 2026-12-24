@@ -1,9 +1,9 @@
 load("@prelude//cxx:cxx_toolchain_types.bzl", "CxxToolchainInfo", "PicBehavior")
 load("@prelude//cxx:linker.bzl", "LINKERS")
 load("@prelude//decls:common.bzl", "buck")
-load("@prelude//decls:haskell_common.bzl", "haskell_common")
 load("@prelude//decls:native_common.bzl", "native_common")
 load("@prelude//decls:toolchains_common.bzl", "toolchains_common")
+load("@prelude//haskell:attrs.bzl", "haskell_common")
 load("@prelude//haskell:compile.bzl", "get_packages_info")
 load(
     "@prelude//haskell:library_info.bzl",
@@ -27,7 +27,6 @@ load(
     "LibOutputStyle",
     "LinkInfo",
     "LinkInfos",
-    "LinkStyle",
     "LinkedObject",
     "SharedLibLinkable",
     "create_merged_link_info",
@@ -48,7 +47,7 @@ load(
     "create_shared_libraries",
     "merge_shared_libraries",
 )
-load("@prelude//linking:types.bzl", "Linkage")
+load("@prelude//linking:types.bzl", "LinkStyle", "Linkage")
 load("//haskell/defs.bzl", "ghc_wrapper")
 
 def _cabal_setup_script_impl(ctx: AnalysisContext) -> list[Provider]:

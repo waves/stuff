@@ -80,6 +80,18 @@ toolchain_alias(
     visibility = ["PUBLIC"],
 )
 
+toolchain_alias(
+    name = "apple-bundle",
+    actual = "toolchains//apple:apple",
+    visibility = ["PUBLIC"],
+)
+
+toolchain_alias(
+    name = "apple-resources",
+    actual = "toolchains//apple:apple",
+    visibility = ["PUBLIC"],
+)
+
 no_toolchain(
     name = "apple-xctoolchain",
     visibility = ["PUBLIC"],
@@ -87,6 +99,11 @@ no_toolchain(
 
 no_toolchain(
     name = "apple-xctoolchain-bundle-id",
+    visibility = ["PUBLIC"],
+)
+
+no_toolchain(
+    name = "apple-xctoolchain-full",
     visibility = ["PUBLIC"],
 )
 

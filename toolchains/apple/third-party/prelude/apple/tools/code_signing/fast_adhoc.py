@@ -6,80 +6,78 @@
 # of this source tree. You may select, at your option, one of the
 # above-listed licenses.
 
-# pyre-strict
+from __future__ import annotations
 
 import logging
-import os
-import subprocess
+import plistlib
 import sys
 from pathlib import Path
-from typing import List, Optional, Union
+from xml.parsers.expat import ExpatError
 
 from .apple_platform import ApplePlatform
+from .check_adhoc_signature import read_signature_info
 
 _LOGGER: logging.Logger = logging.getLogger(__name__)
 
 
-def _find_executable_for_signed_path(path: Path, platform: ApplePlatform) -> Path:
-    extension = path.suffix
-    if extension not in [".app", ".appex", ".framework"]:
-        return path
+def _bundle_plist_and_executable_dir(
+    path: Path, platform: ApplePlatform
+) -> tuple[Path, Path]:
+    """Returns ``(info_plist_path, executable_dir)`` rooted at ``path`` (not bundle-relative).
 
-    contents_subdir = "Contents/MacOS" if platform.is_desktop() else ""
-    contents_dir = path / contents_subdir
-    # TODO(): Read binary name from Info.plist
-    return contents_dir / path.stem
-
-
-def _logged_subprocess_run(
-    name: str, why: str, args: List[Union[str, Path]]
-) -> subprocess.CompletedProcess[str]:
-    _LOGGER.info(f"  Calling {name} to {why}: `{args}`")
-    result = subprocess.run(
-        args,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        encoding="utf-8",
-    )
-
-    _LOGGER.info(f"  {name} exit code: {result.returncode}")
-    if result.stdout:
-        _LOGGER.info(f"  {name} stdout:")
-        _LOGGER.info(
-            "\n" + "\n".join([f"    {line}" for line in result.stdout.split("\n")])
-        )
-    if result.stderr:
-        _LOGGER.info(f"  {name} stderr:")
-        _LOGGER.info(
-            "\n" + "\n".join([f"    {line}" for line in result.stderr.split("\n")])
-        )
-
-    return result
+    Matches Apple bundle layouts (see ``apple_bundle_destination.bzl``).
+    """
+    if platform.is_desktop():
+        if path.suffix == ".framework":
+            current_version = path / "Versions" / "Current"
+            if current_version.is_dir():
+                return (current_version / "Resources" / "Info.plist", current_version)
+            if (path / "Resources" / "Info.plist").is_file():
+                return (path / "Resources" / "Info.plist", path)
+            return (path / "Info.plist", path)
+        return (path / "Contents" / "Info.plist", path / "Contents" / "MacOS")
+    return (path / "Info.plist", path)
 
 
-def is_fast_adhoc_codesign_allowed() -> bool:
-    if sys.platform != "darwin":
-        # This is a macOS-only optimisation
-        _LOGGER.info(
-            f"Running on non-macOS ({sys.platform}), fast adhoc signing not allowed"
-        )
-        return False
-    if not os.path.exists("/var/db/xcode_select_link"):
-        _LOGGER.info(
-            "Developer tools do not exist, cannot use `otool`, fast adhoc signing not allowed"
-        )
-        return False
+def _find_executable_for_signed_path(
+    path: Path, platform: ApplePlatform
+) -> Path | None:
+    if not path.is_dir():
+        return path if path.is_file() else None
 
-    return True
+    # Bundles without a readable CFBundleExecutable (e.g. resource-only
+    # bundles, synthetic test bundles, or versioned frameworks lacking
+    # Versions/Current) cannot be proven pre-signed, so callers fall back
+    # to the normal signing path.
+    info_plist_path, executable_dir = _bundle_plist_and_executable_dir(path, platform)
+    try:
+        with open(info_plist_path, "rb") as file:
+            plist = plistlib.load(file)
+    except (OSError, plistlib.InvalidFileException, ExpatError, ValueError):
+        return None
+    if not isinstance(plist, dict):
+        return None
+    executable_name = plist.get("CFBundleExecutable")
+    if not isinstance(executable_name, str) or not executable_name:
+        return None
+
+    return executable_dir / executable_name
+
+
+def is_fast_adhoc_codesign_allowed(probe_enabled: bool) -> bool:
+    if sys.platform == "darwin" or probe_enabled:
+        return True
+    _LOGGER.info(f"Running on {sys.platform}, fast adhoc signing not allowed")
+    return False
 
 
 def should_skip_adhoc_signing_path(
     path: Path,
     identity_fingerprint: str,
-    entitlements_path: Optional[Path],
+    entitlements_path: Path | None,
     platform: ApplePlatform,
 ) -> bool:
-    logging.getLogger(__name__).info(
+    _LOGGER.info(
         f"Checking if should skip adhoc signing path `{path}` with identity `{identity_fingerprint}` and entitlements `{entitlements_path}` for platform `{platform}`"
     )
 
@@ -94,15 +92,23 @@ def should_skip_adhoc_signing_path(
         # sanitizer dylibs have been signed within a different context).
         return False
 
-    codesign_args = ["codesign", "-d", "-v", path]
-    codesign_result = _logged_subprocess_run(
-        "codesign", "check pre-existing signature", codesign_args
-    )
+    binary = _find_executable_for_signed_path(path, platform)
+    if binary is None:
+        _LOGGER.info(
+            f"  Could not find an executable for `{path}`, not skipping adhoc signing"
+        )
+        return False
 
-    # Anything that's _already_ adhoc signed can be skipped.
-    # On ARM64 systems, the linker will already codesign using adhoc,
-    # so performing the signing twice is unnecessary.
-    #
+    info = read_signature_info(binary, check_entitlements=entitlements_path is not None)
+    if info is None:
+        _LOGGER.info("  Could not read signature info, not skipping adhoc signing")
+        return False
+
+    is_adhoc, has_entitlements_section = info
+    if not is_adhoc:
+        _LOGGER.info("  Path is not adhoc signed, not skipping adhoc signing")
+        return False
+
     # The entitlements file can be ignored under adhoc signing because:
     #
     # - Frameworks/dylibs do not need entitlements (they operate under the entitlements of their loading binary)
@@ -110,27 +116,11 @@ def should_skip_adhoc_signing_path(
     #
     # Note that certain features require non-adhoc signing (e.g., app groups) while other features like keychain
     # and "Sign in with Apple" just need the entitlements present in the binary (which it will per the above).
-    is_adhoc_signed = "Signature=adhoc" in codesign_result.stderr
-    if not is_adhoc_signed:
-        _LOGGER.info("  Path is not adhoc signed, not skipping adhoc signing")
+    if entitlements_path and not has_entitlements_section:
+        _LOGGER.info(
+            f"  Binary path `{binary}` does not contain entitlements, not skipping adhoc signing"
+        )
         return False
-
-    if entitlements_path:
-        # Adhoc entitlements do not require postprocessing, so we just need to check existence
-        binary_path = _find_executable_for_signed_path(path, platform)
-        otool_arg = ["/usr/bin/otool", "-s", "__TEXT", "__entitlements", binary_path]
-        otool_result = _logged_subprocess_run(
-            "otool", "check entitlements presence in binary", otool_arg
-        )
-
-        contains_entitlements = (
-            "Contents of (__TEXT,__entitlements) section" in otool_result.stdout
-        )
-        if not contains_entitlements:
-            _LOGGER.info(
-                f"  Binary path `{binary_path}` does not contain entitlements, not skipping adhoc signing"
-            )
-            return False
 
     _LOGGER.info(f"  All checks passed for `{path}`, skipping adhoc signing")
     return True

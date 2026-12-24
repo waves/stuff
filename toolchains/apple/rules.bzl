@@ -40,6 +40,7 @@ _apple_library = rule(
         apple_rules.apple_library.attrs
         | apple_common_attrs
         | {
+            "swift_dynamic_replacement_enabled": attrs.bool(default = False),
             "_swift_enable_testing": attrs.bool(default = False),
         }
     ),
@@ -55,9 +56,10 @@ _apple_test = rule(
             "copy_public_framework_headers": attrs.option(attrs.bool(), default = None),
             "entitlements_verification_check_enabled": attrs.bool(default = False),
             "extension": attrs.string(default = "xctest"),
+            "include_build_info_file": attrs.bool(default = False),
             "privacy_manifest": attrs.option(attrs.source(), default = None),
             "versioned_macos_bundle": attrs.bool(default = False),
-            "_apple_xctoolchain": attrs.toolchain_dep(default = "//:apple-default"),
+            "_apple_xctoolchain": attrs.toolchain_dep(default = "//:apple-default", exec_group = DefaultExecGroup),
             "_code_signing_configuration": attrs.enum(CodeSignConfiguration.values(), default = "none"),
             "_fast_adhoc_signing_enabled_default": attrs.bool(default = True),
             "_ipad_simulator": attrs.transition_dep(cfg = clear_platform_transition, default = "//apple:no_apple_simulators"),
@@ -71,6 +73,7 @@ _apple_test = rule(
             "_watch_simulator": attrs.transition_dep(cfg = clear_platform_transition, default = "//apple:no_apple_simulators"),
         }
     ),
+    exec_groups = apple_rules.apple_test.exec_groups,
     uses_plugins = apple_rules.apple_library.uses_plugins,
 )
 

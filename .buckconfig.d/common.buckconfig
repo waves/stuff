@@ -14,7 +14,7 @@ prelude = git
 
 [external_cell_prelude]
 git_origin = https://github.com/facebook/buck2-prelude
-commit_hash = 9871e50c53b21e58caa40ac06e51659542aed30c
+commit_hash = 98bd2198bebe08ba77393f7a2a8e55d1aee7aee4
 
 [parser]
 target_platform_detector_spec = \

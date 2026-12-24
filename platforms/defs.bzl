@@ -12,12 +12,7 @@ def _execution_platform_with_workers_impl(ctx: AnalysisContext) -> list[Provider
         executor_config = CommandExecutorConfig(
             local_enabled = True,
             remote_enabled = False,
-            use_persistent_workers = read_root_config(
-                "build",
-                "use_persistent_workers",
-                "true",
-            ).lower()
-            == "true",
+            use_persistent_workers = ctx.attrs.use_persistent_workers,
         ),
         label = name,
     )
@@ -37,5 +32,8 @@ execution_platform_with_workers = rule(
     attrs = {
         "cpu_configuration": attrs.dep(providers = [ConfigurationInfo]),
         "os_configuration": attrs.dep(providers = [ConfigurationInfo]),
+        "use_persistent_workers": attrs.bool(
+            default = read_root_config("build", "use_persistent_workers", "true").lower() == "true",
+        ),
     },
 )

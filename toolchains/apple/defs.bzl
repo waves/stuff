@@ -6,6 +6,7 @@ load(
     "SwiftToolchainInfo",
 )
 load("@prelude//apple/swift:swift_types.bzl", "SwiftVersion")
+load("@prelude//apple/validation:required_reasons_tools.bzl", "RequiredReasonsToolsInfo")
 load("@prelude//cxx:cxx_toolchain_types.bzl", "CxxPlatformInfo", "CxxToolchainInfo")
 load("@prelude//utils:cmd_script.bzl", "cmd_script")
 
@@ -35,6 +36,10 @@ def _system_apple_toolchain_impl(ctx: AnalysisContext) -> list[Provider]:
             merge_index_store = ctx.attrs._merge_index_store[RunInfo],
             momc = _xcrun(ctx.actions, "momc"),
             platform_path = ctx.attrs.platform_path,
+            required_reasons_tools = RequiredReasonsToolsInfo(
+                analyzer = RunInfo(),
+                validator = RunInfo(),
+            ),
             sdk_name = ctx.attrs.sdk_name,
             sdk_path = ctx.attrs.sdk_path,
             xcode_version = ctx.attrs.xcode_version,

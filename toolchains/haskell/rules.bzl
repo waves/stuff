@@ -1,10 +1,11 @@
-load("@prelude//:rules_impl.bzl", "categorized_extra_attributes")
 load("@prelude//cxx:cxx_toolchain_types.bzl", "CxxToolchainInfo")
-load("@prelude//decls:haskell_rules.bzl", "haskell_rules")
 load(
     "@prelude//haskell:haskell.bzl",
     "haskell_binary_impl",
     "haskell_library_impl",
+    haskell_binary_spec = "haskell_binary",
+    haskell_library_spec = "haskell_library",
+    haskell_prebuilt_library_spec = "haskell_prebuilt_library",
     prelude_haskell_prebuilt_library_impl = "haskell_prebuilt_library_impl",
 )
 load(
@@ -13,7 +14,7 @@ load(
     "HaskellLibraryInfoTSet",
 )
 load("@prelude//haskell:link_info.bzl", "HaskellLinkInfo")
-load("@prelude//linking:link_info.bzl", "LinkStyle")
+load("@prelude//linking:types.bzl", "LinkStyle")
 
 # adapted from prelude//haskell:haskell.bzl
 def _get_haskell_prebuilt_libs(ctx: AnalysisContext, link_style: LinkStyle):
@@ -90,7 +91,7 @@ def _haskell_prebuilt_library_impl(ctx: AnalysisContext) -> list[Provider]:
 
 haskell_prebuilt_library = rule(
     impl = _haskell_prebuilt_library_impl,
-    attrs = haskell_rules.haskell_prebuilt_library.attrs,
+    attrs = haskell_prebuilt_library_spec.attrs,
 )
 
 # `haskell_library` and `haskell_binary` wrap the prelude's rules, but default
@@ -100,8 +101,7 @@ haskell_prebuilt_library = rule(
 haskell_library = rule(
     impl = haskell_library_impl,
     attrs = (
-        haskell_rules.haskell_library.attrs
-        | categorized_extra_attributes["haskell"]["haskell_library"]
+        haskell_library_spec.attrs
         | {
             "_cxx_toolchain": attrs.toolchain_dep(
                 default = "toolchains//:haskell",
@@ -114,8 +114,7 @@ haskell_library = rule(
 haskell_binary = rule(
     impl = haskell_binary_impl,
     attrs = (
-        haskell_rules.haskell_binary.attrs
-        | categorized_extra_attributes["haskell"]["haskell_binary"]
+        haskell_binary_spec.attrs
         | {
             "_cxx_toolchain": attrs.toolchain_dep(
                 default = "toolchains//:haskell",
